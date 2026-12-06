@@ -1,0 +1,704 @@
+﻿
+/* =================================
+   ROZEL SARI-SARI STORE
+   Main Website Design
+================================= */
+
+/* 1. General Settings */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #fff8f5;
+    color: #444444;
+    padding: 30px;
+}
+
+/* 2. Main Heading */
+
+h1 {
+    color: #d87991;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+p {
+    color: #888888;
+    font-size: 15px;
+    margin-bottom: 25px;
+}
+
+/* 3. Dashboard Container */
+
+.dashboard {
+    max-width: 1100px;
+    margin: auto;
+}
+
+/* 4. Dashboard Cards */
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.card {
+    background-color: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+    border: 1px solid #f5e5e8;
+}
+
+.card h3 {
+    color: #888888;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.card h2 {
+    color: #d87991;
+    font-size: 24px;
+}
+
+/* 5. Mobile Responsive Design */
+
+@media (max-width: 768px) {
+
+    body {
+        padding: 15px;
+    }
+
+    .dashboard-cards {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .card {
+        padding: 18px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+}
+
+@media (max-width: 400px) {
+
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* =================================
+   TRANSACTION FORM
+================================= */
+
+.transaction-section {
+    margin-top: 35px;
+}
+
+.transaction-section h2 {
+    margin-bottom: 20px;
+}
+
+.transaction-section form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.transaction-section label {
+    font-size: 14px;
+    font-weight: bold;
+    color: #666666;
+}
+
+.transaction-section input {
+    padding: 13px;
+    border: 1px solid #ead5da;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+}
+
+.transaction-section input:focus {
+    border-color: #d87991;
+}
+
+.transaction-section button {
+    background-color: #d87991;
+    color: white;
+    padding: 14px;
+    border: none;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.transaction-section button:hover {
+    background-color: #c56580;
+}
+
+/* =================================
+   LESSON 7: TRANSACTION HISTORY
+================================= */
+
+.history-section {
+    margin-top: 35px;
+}
+
+.history-section h2 {
+    margin-bottom: 20px;
+}
+
+.history-header {
+    margin-bottom: 20px;
+}
+
+.history-header h3 {
+    color: #d87991;
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.history-header p {
+    color: #999999;
+    font-size: 13px;
+    margin-bottom: 0;
+}
+
+/* Table Container */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+/* Transaction Table */
+
+#transactionTable {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 550px;
+    text-align: left;
+}
+
+/* Table Heading */
+
+#transactionTable thead {
+    background-color: #fff1f4;
+}
+
+#transactionTable th {
+    color: #b9637c;
+    font-size: 13px;
+    padding: 15px;
+    font-weight: bold;
+}
+
+/* Table Content */
+
+#transactionTable td {
+    padding: 15px;
+    border-bottom: 1px solid #f3e5e8;
+    font-size: 13px;
+    color: #555555;
+}
+
+/* Hover Effect */
+
+#transactionTable tbody tr:hover {
+    background-color: #fff9fa;
+}
+
+/* Empty Transaction Message */
+
+#transactionList td[colspan="4"] {
+    text-align: center;
+    color: #999999;
+    padding: 30px;
+}
+
+/* Mobile Support */
+
+@media (max-width: 600px) {
+
+    .history-section {
+        margin-top: 25px;
+    }
+
+    .history-section .card {
+        padding: 15px;
+    }
+
+}
+
+/* LESSON 8: EXPENSE FORM */
+
+#expenseForm button {
+    background-color: #c97979;
+}
+
+#expenseForm button:hover {
+    background-color: #b96363;
+}
+
+/* LESSON 9: GCASH FORM */
+
+#gcashForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#gcashForm label {
+    font-size: 14px;
+    font-weight: bold;
+    color: #666;
+}
+
+#gcashForm input,
+#gcashForm select {
+    padding: 13px;
+    border: 1px solid #d5e4f5;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    background-color: white;
+}
+
+#gcashForm input:focus,
+#gcashForm select:focus {
+    border-color: #4b91d1;
+}
+
+#gcashForm button {
+    background-color: #4b91d1;
+    color: white;
+    padding: 14px;
+    border: none;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+#gcashForm button:hover {
+    background-color: #367bbd;
+}
+
+/* LESSON 10: MAYA FORM */
+
+#mayaForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#mayaForm label {
+    font-size: 14px;
+    font-weight: bold;
+    color: #666;
+}
+
+#mayaForm input,
+#mayaForm select {
+    padding: 13px;
+    border: 1px solid #e2d5f2;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    background-color: white;
+}
+
+#mayaForm input:focus,
+#mayaForm select:focus {
+    border-color: #8756b5;
+}
+
+#mayaForm button {
+    background-color: #8756b5;
+    color: white;
+    padding: 14px;
+    border: none;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+#mayaForm button:hover {
+    background-color: #704397;
+}
+
+/* LESSON 11: MARIBANK FORM */
+
+#maribankForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#maribankForm label {
+    font-size: 14px;
+    font-weight: bold;
+    color: #666;
+}
+
+#maribankForm input,
+#maribankForm select {
+    padding: 13px;
+    border: 1px solid #d4eadb;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    background-color: white;
+}
+
+#maribankForm input:focus,
+#maribankForm select:focus {
+    border-color: #399b68;
+}
+
+#maribankForm button {
+    background-color: #399b68;
+    color: white;
+    padding: 14px;
+    border: none;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+#maribankForm button:hover {
+    background-color: #287d51;
+}
+
+/* LESSON 12: CASH ADJUSTMENT FORM */
+
+#cashAdjustmentForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#cashAdjustmentForm label {
+    font-size: 14px;
+    font-weight: bold;
+    color: #666;
+}
+
+#cashAdjustmentForm input,
+#cashAdjustmentForm select {
+    padding: 13px;
+    border: 1px solid #ead5da;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    background-color: white;
+}
+
+#cashAdjustmentForm input:focus,
+#cashAdjustmentForm select:focus {
+    border-color: #d87991;
+}
+
+#cashAdjustmentForm button {
+    background-color: #d87991;
+    color: white;
+    padding: 14px;
+    border: none;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+#cashAdjustmentForm button:hover {
+    background-color: #c56580;
+}
+
+/* LESSON 13: ICE SELLING FORM */
+
+#iceForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#iceForm label {
+    font-size: 14px;
+    font-weight: bold;
+    color: #666;
+}
+
+#iceForm input,
+#iceForm select {
+    padding: 13px;
+    border: 1px solid #cfe5f2;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    background-color: white;
+}
+
+#iceForm input:focus,
+#iceForm select:focus {
+    border-color: #65a9d1;
+}
+
+#iceForm button {
+    background-color: #65a9d1;
+    color: white;
+    padding: 14px;
+    border: none;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+#iceForm button:hover {
+    background-color: #4b91bb;
+}
+
+/* LESSON 13: ICE PRICE SETTINGS */
+
+#icePriceForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#icePriceForm label {
+    font-size: 14px;
+    font-weight: bold;
+    color: #666;
+}
+
+#icePriceForm input {
+    padding: 13px;
+    border: 1px solid #cfe5f2;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    background-color: white;
+}
+
+#icePriceForm input:focus {
+    border-color: #65a9d1;
+}
+
+#icePriceForm button {
+    background-color: #65a9d1;
+    color: white;
+    padding: 14px;
+    border: none;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+#icePriceForm button:hover {
+    background-color: #4b91bb;
+}
+
+/* LESSON 14: PRINTING SERVICES FORM */
+
+#printingForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#printingForm label {
+    font-size: 14px;
+    font-weight: bold;
+    color: #666;
+}
+
+#printingForm input,
+#printingForm select {
+    padding: 13px;
+    border: 1px solid #dfd5ed;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    background-color: white;
+}
+
+#printingForm input:focus,
+#printingForm select:focus {
+    border-color: #9b82c4;
+}
+
+#printingForm button {
+    background-color: #9b82c4;
+    color: white;
+    padding: 14px;
+    border: none;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+#printingForm button:hover {
+    background-color: #8065ad;
+}
+
+/* =================================
+   MOBILE RESPONSIVE IMPROVEMENTS
+   ROZEL SARI-SARI STORE
+================================= */
+
+/* Tablets and smaller laptops */
+@media (max-width: 768px) {
+
+    body {
+        padding: 15px;
+    }
+
+    .dashboard {
+        width: 100%;
+    }
+
+    .dashboard-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .card {
+        padding: 18px;
+        min-width: 0;
+    }
+
+    .card h2 {
+        font-size: 20px;
+        overflow-wrap: anywhere;
+    }
+
+    .transaction-section {
+        margin-top: 25px;
+    }
+
+    .transaction-section input,
+    .transaction-section select,
+    .transaction-section button,
+    #gcashForm input,
+    #gcashForm select,
+    #gcashForm button,
+    #mayaForm input,
+    #mayaForm select,
+    #mayaForm button,
+    #maribankForm input,
+    #maribankForm select,
+    #maribankForm button,
+    #cashAdjustmentForm input,
+    #cashAdjustmentForm select,
+    #cashAdjustmentForm button,
+    #iceForm input,
+    #iceForm select,
+    #iceForm button,
+    #icePriceForm input,
+    #icePriceForm button,
+    #printingForm input,
+    #printingForm select,
+    #printingForm button {
+        width: 100%;
+        max-width: 100%;
+        min-height: 44px;
+    }
+
+}
+
+/* Smaller mobile phones */
+@media (max-width: 480px) {
+
+    body {
+        padding: 12px;
+    }
+
+    h1 {
+        font-size: 23px;
+    }
+
+    p {
+        font-size: 14px;
+    }
+
+    .dashboard-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .card {
+        padding: 14px;
+        border-radius: 12px;
+    }
+
+    .card h3 {
+        font-size: 12px;
+        margin-bottom: 10px;
+    }
+
+    .card h2 {
+        font-size: 18px;
+    }
+
+    .transaction-section h2,
+    .history-section h2 {
+        font-size: 20px;
+    }
+
+    .transaction-section input,
+    .transaction-section select {
+        font-size: 16px;
+    }
+
+    .transaction-section button {
+        padding: 14px;
+        font-size: 15px;
+    }
+
+    .table-container {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    #transactionTable {
+        min-width: 550px;
+    }
+
+}
+
+/* Prevent unwanted horizontal page scrolling */
+html {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}

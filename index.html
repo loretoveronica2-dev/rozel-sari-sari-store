@@ -1,0 +1,615 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Rozel Sari-Sari Store | Digital Ledger</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- HEADER -->
+        <header>
+            <h1>🌷 Rozel Sari-Sari Store</h1>
+            <p>Welcome to your Digital Store Ledger!</p>
+        </header>
+
+
+        <!-- BALANCE OVERVIEW -->
+        <section>
+
+            <h2>My Store Balances</h2>
+
+            <div class="dashboard-cards">
+
+                <div class="card">
+                    <h3>💵 Physical Cash</h3>
+                    <h2 id="physicalCash">₱0.00</h2>
+                </div>
+
+                <div class="card">
+                    <h3>💚 GCash Balance</h3>
+                    <h2 id="gcashBalance">₱0.00</h2>
+                </div>
+
+                <div class="card">
+                    <h3>💜 Maya Balance</h3>
+                    <h2 id="mayaBalance">₱0.00</h2>
+                </div>
+
+                <div class="card">
+                    <h3>💙 MariBank Balance</h3>
+                    <h2 id="maribankBalance">₱0.00</h2>
+                </div>
+
+            </div>
+
+        </section>
+
+        
+<!-- ADD TRANSACTION -->
+
+<section class="transaction-section">
+
+    <h2>🛍️ Add Item Sold</h2>
+
+    <div class="card">
+
+        <form id="itemForm">
+
+            <label for="itemName">Item Name</label>
+
+            <input
+                type="text"
+                id="itemName"
+                placeholder="Example: Coke"
+                required
+            >
+
+            <label for="itemPrice">Selling Price (₱)</label>
+
+            <input
+                type="number"
+                id="itemPrice"
+                placeholder="Example: 20"
+                min="0.01"
+                step="0.01"
+                required
+            >
+
+            <button type="submit">
+                + Add Item Sold
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+<!-- ICE SELLING -->
+
+<section class="transaction-section">
+
+    <h2>🧊 Ice Selling</h2>
+
+    <div class="card">
+
+        <form id="iceForm">
+
+            <label for="iceSize">Ice Size</label>
+
+            <select id="iceSize" required>
+                <option value="">Select Ice Size</option>
+                <option value="1">1 Kilo</option>
+                <option value="2">2 Kilos</option>
+                <option value="5">5 Kilos</option>
+            </select>
+
+            <label for="iceQuantity">Quantity</label>
+
+            <input
+                type="number"
+                id="iceQuantity"
+                placeholder="Example: 3"
+                min="1"
+                step="1"
+                required
+            >
+
+            <button type="submit">
+                + Record Ice Sale
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+<!-- ICE PRICE SETTINGS -->
+
+<section class="transaction-section">
+
+    <h2>⚙️ Ice Price Settings</h2>
+
+    <div class="card">
+
+        <form id="icePriceForm">
+
+            <label for="pricePerKilo">
+                Price for 1 Kilo (₱)
+            </label>
+
+            <input
+                type="number"
+                id="pricePerKilo"
+                placeholder="Example: 14"
+                min="0.01"
+                step="0.01"
+                required
+            >
+
+            <label for="priceTwoKilos">
+                Price for 2 Kilos (₱)
+            </label>
+
+            <input
+                type="number"
+                id="priceTwoKilos"
+                placeholder="Example: 28"
+                min="0.01"
+                step="0.01"
+                required
+            >
+
+            <label for="priceFiveKilos">
+                Price for 5 Kilos (₱)
+            </label>
+
+            <input
+                type="number"
+                id="priceFiveKilos"
+                placeholder="Example: 70"
+                min="0.01"
+                step="0.01"
+                required
+            >
+
+            <button type="submit">
+                💾 Save Ice Prices
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+<!-- PRINTING SERVICES -->
+
+<section class="transaction-section">
+
+    <h2>🖨️ Printing Services</h2>
+
+    <div class="card">
+
+        <form id="printingForm">
+
+            <label for="printingType">
+                Service Type
+            </label>
+
+            <select id="printingType" required>
+                <option value="">Select Service</option>
+                <option value="Photocopy">Photocopy</option>
+                <option value="Printing">Printing</option>
+            </select>
+
+            <label for="printingDescription">
+                Description
+            </label>
+
+            <input
+                type="text"
+                id="printingDescription"
+                placeholder="Example: 5 pages, black and white"
+                required
+            >
+
+            <label for="printingAmount">
+                Total Amount (₱)
+            </label>
+
+            <input
+                type="number"
+                id="printingAmount"
+                placeholder="Example: 25"
+                min="0.01"
+                step="0.01"
+                required
+            >
+
+            <button type="submit">
+                + Record Printing Sale
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+        <!-- DAILY SUMMARY -->
+        <section>
+
+            <h2>📊 Today's Overview</h2>
+
+            <div class="dashboard-cards">
+
+                <div class="card">
+                    <h3>🛍️ Total Sales Today</h3>
+                    <h2 id="totalSales">₱0.00</h2>
+                </div>
+
+                <div class="card">
+                    <h3>🧾 Total Expenses Today</h3>
+                    <h2 id="totalExpenses">₱0.00</h2>
+                </div>
+
+                <div class="card">
+                    <h3>💰 Transaction Fees Today</h3>
+                    <h2 id="totalFees">₱0.00</h2>
+                </div>
+
+                <div class="card">
+                    <h3>📝 Total Transactions</h3>
+                    <h2 id="totalTransactions">0</h2>
+                </div>
+
+            </div>
+
+        </section>
+
+
+    </div>
+    
+<!-- ADD EXPENSE -->
+
+<section class="transaction-section">
+
+    <h2>🧾 Add Store Expense</h2>
+
+    <div class="card">
+
+        <form id="expenseForm">
+
+            <label for="expenseName">
+                Expense Description
+            </label>
+
+            <input
+                type="text"
+                id="expenseName"
+                placeholder="Example: Electricity"
+                required
+            >
+
+            <label for="expenseAmount">
+                Expense Amount (₱)
+            </label>
+
+            <input
+                type="number"
+                id="expenseAmount"
+                placeholder="Example: 100"
+                min="0.01"
+                step="0.01"
+                required
+            >
+
+            <button type="submit">
+                - Record Expense
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+<!-- GCASH TRANSACTIONS -->
+
+<section class="transaction-section">
+
+    <h2>💙 GCash Transactions</h2>
+
+    <div class="card">
+
+        <form id="gcashForm">
+
+            <label for="gcashType">Transaction Type</label>
+
+            <select id="gcashType" required>
+                <option value="">Select Transaction</option>
+                <option value="Cash In">Cash In</option>
+                <option value="Cash Out">Cash Out</option>
+                <option value="Payment">Payment</option>
+            </select>
+
+            <label for="gcashDescription">Description</label>
+
+            <input
+                type="text"
+                id="gcashDescription"
+                placeholder="Example: Customer Cash In"
+                required
+            >
+
+            <label for="gcashAmount">Amount (₱)</label>
+
+            <input
+                type="number"
+                id="gcashAmount"
+                placeholder="Example: 500"
+                min="0.01"
+                step="0.01"
+                required
+            >
+
+            <label for="gcashFee">Transaction Fee (₱)</label>
+
+            <input
+                type="number"
+                id="gcashFee"
+                placeholder="Example: 10"
+                min="0"
+                step="0.01"
+                value="0"
+                required
+            >
+
+            <button type="submit">
+                + Record GCash Transaction
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+<!-- MAYA TRANSACTIONS -->
+
+<section class="transaction-section">
+
+    <h2>💜 Maya Transactions</h2>
+
+    <div class="card">
+
+        <form id="mayaForm">
+
+            <label for="mayaType">Transaction Type</label>
+
+            <select id="mayaType" required>
+                <option value="">Select Transaction</option>
+                <option value="Cash In">Cash In</option>
+                <option value="Cash Out">Cash Out</option>
+                <option value="Payment">Payment</option>
+            </select>
+
+            <label for="mayaDescription">Description</label>
+
+            <input
+                type="text"
+                id="mayaDescription"
+                placeholder="Example: Customer Maya Cash In"
+                required
+            >
+
+            <label for="mayaAmount">Amount (₱)</label>
+
+            <input
+                type="number"
+                id="mayaAmount"
+                placeholder="Example: 500"
+                min="0.01"
+                step="0.01"
+                required
+            >
+
+            <label for="mayaFee">Transaction Fee (₱)</label>
+
+            <input
+                type="number"
+                id="mayaFee"
+                placeholder="Example: 10"
+                min="0"
+                step="0.01"
+                value="0"
+                required
+            >
+
+            <button type="submit">
+                + Record Maya Transaction
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+<!-- MARIBANK TRANSACTIONS -->
+
+<section class="transaction-section">
+
+    <h2>💚 MariBank Transactions</h2>
+
+    <div class="card">
+
+        <form id="maribankForm">
+
+            <label for="maribankType">Transaction Type</label>
+
+            <select id="maribankType" required>
+                <option value="">Select Transaction</option>
+                <option value="Cash In">Cash In</option>
+                <option value="Cash Out">Cash Out</option>
+                <option value="Payment">Payment</option>
+            </select>
+
+            <label for="maribankDescription">Description</label>
+
+            <input
+                type="text"
+                id="maribankDescription"
+                placeholder="Example: Customer MariBank Cash In"
+                required
+            >
+
+            <label for="maribankAmount">Amount (₱)</label>
+
+            <input
+                type="number"
+                id="maribankAmount"
+                placeholder="Example: 500"
+                min="0.01"
+                step="0.01"
+                required
+            >
+
+            <label for="maribankFee">Transaction Fee (₱)</label>
+
+            <input
+                type="number"
+                id="maribankFee"
+                placeholder="Example: 10"
+                min="0"
+                step="0.01"
+                value="0"
+                required
+            >
+
+            <button type="submit">
+                + Record MariBank Transaction
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+<!-- CASH ADJUSTMENT -->
+
+<section class="transaction-section">
+
+    <h2>💵 Cash Adjustment</h2>
+
+    <div class="card">
+
+        <form id="cashAdjustmentForm">
+
+            <label for="cashAdjustmentType">
+                Adjustment Type
+            </label>
+
+            <select id="cashAdjustmentType" required>
+                <option value="">Select Adjustment</option>
+                <option value="Cash Added">Cash Added</option>
+                <option value="Cash Removed">Cash Removed</option>
+            </select>
+
+            <label for="cashAdjustmentDescription">
+                Description
+            </label>
+
+            <input
+                type="text"
+                id="cashAdjustmentDescription"
+                placeholder="Example: Additional Starting Cash"
+                required
+            >
+
+            <label for="cashAdjustmentAmount">
+                Amount (₱)
+            </label>
+
+            <input
+                type="number"
+                id="cashAdjustmentAmount"
+                placeholder="Example: 500"
+                min="0.01"
+                step="0.01"
+                required
+            >
+
+            <button type="submit">
+                + Record Cash Adjustment
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+<!-- TRANSACTION HISTORY -->
+
+<section class="history-section">
+
+    <h2>📋 Transaction History</h2>
+
+    <div class="card">
+
+        <div class="history-header">
+            <h3>Recent Transactions</h3>
+            <p>Keep track of your store activities.</p>
+        </div>
+
+        <div class="table-container">
+
+            <table id="transactionTable">
+
+                <thead>
+                    <tr>
+                        <th>Date & Time</th>
+                        <th>Type</th>
+                        <th>Description</th>
+                        <th>Amount</th>
+                    </tr>
+                </thead>
+
+                <tbody id="transactionList">
+
+                    <tr>
+                        <td colspan="4">
+                            No transactions yet.
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
+
+</body>
+
+</html>
