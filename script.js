@@ -327,7 +327,7 @@ document.getElementById("itemForm").addEventListener("submit", function(event) {
 
     let newTransaction = {
 
-        date: dateTime,
+        date: dateTime, dateKey: getDateKey(currentDate), dateKey: getDateKey(currentDate),
 
         type: "Item Sold",
 
@@ -408,7 +408,7 @@ document.getElementById("expenseForm").addEventListener("submit", function(event
 
     // Create transaction record
     let newTransaction = {
-        date: dateTime,
+        date: dateTime, dateKey: getDateKey(currentDate), dateKey: getDateKey(currentDate),
         type: "Expense",
         description: expenseName,
         amount: expenseAmount
@@ -499,7 +499,7 @@ document.getElementById("gcashForm").addEventListener("submit", function(event) 
 
     // Create transaction record
     let newTransaction = {
-        date: dateTime,
+        date: dateTime, dateKey: getDateKey(currentDate),
         type: "GCash - " + gcashType,
         description: gcashDescription,
         amount: gcashAmount
@@ -587,7 +587,7 @@ document.getElementById("mayaForm").addEventListener("submit", function(event) {
 
     // Create transaction record
     let newTransaction = {
-        date: dateTime,
+        date: dateTime, dateKey: getDateKey(currentDate),
         type: "Maya - " + mayaType,
         description: mayaDescription,
         amount: mayaAmount
@@ -673,7 +673,7 @@ document.getElementById("maribankForm").addEventListener("submit", function(even
 
     // Create transaction record
     let newTransaction = {
-        date: dateTime,
+        date: dateTime, dateKey: getDateKey(currentDate),
         type: "MariBank - " + maribankType,
         description: maribankDescription,
         amount: maribankAmount
@@ -743,7 +743,7 @@ document.getElementById("cashAdjustmentForm").addEventListener("submit", functio
 
     // Create transaction record
     let newTransaction = {
-        date: dateTime,
+        date: dateTime, dateKey: getDateKey(currentDate),
         type: adjustmentType,
         description: adjustmentDescription,
         amount: adjustmentAmount
@@ -833,7 +833,7 @@ document.getElementById("iceForm").addEventListener("submit", function(event) {
 
     // Create transaction record
     let newTransaction = {
-        date: dateTime,
+        date: dateTime, dateKey: getDateKey(currentDate),
         type: "Ice Sold",
         description: iceQuantity + " x " + iceSize + " Kilo Ice",
         amount: totalAmount
@@ -895,7 +895,7 @@ document.getElementById("printingForm").addEventListener("submit", function(even
 
     // Create transaction record
     let newTransaction = {
-        date: dateTime,
+        date: dateTime, dateKey: getDateKey(currentDate),
         type: printingType,
         description: printingDescription,
         amount: printingAmount
