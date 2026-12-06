@@ -269,18 +269,22 @@ function displayTransactions() {
 
     });
 
-    if (filteredTransactions.length === 0) {
+   if (filteredTransactions.length === 0) {
 
-        transactionList.innerHTML = `
-            <tr>
-                <td colspan="4">
-                    No transactions found for this date.
-                </td>
-            </tr>
-        `;
+    let message = historyDate
+        ? "📭 No data recorded for this day."
+        : "No transactions yet.";
 
-        return;
-    }
+    transactionList.innerHTML = `
+        <tr>
+            <td colspan="4" class="no-data-message">
+                ${message}
+            </td>
+        </tr>
+    `;
+
+    return;
+}
 
     filteredTransactions.forEach(function(transaction) {
 
@@ -347,7 +351,7 @@ document.getElementById("itemForm").addEventListener("submit", function(event) {
 
     let newTransaction = {
 
-        date: dateTime, dateKey: getDateKey(currentDate), dateKey: getDateKey(currentDate),
+        date: dateTime, dateKey: getDateKey(currentDate),
 
         type: "Item Sold",
 
@@ -428,7 +432,7 @@ document.getElementById("expenseForm").addEventListener("submit", function(event
 
     // Create transaction record
     let newTransaction = {
-        date: dateTime, dateKey: getDateKey(currentDate), dateKey: getDateKey(currentDate),
+        date: dateTime, dateKey: getDateKey(currentDate),
         type: "Expense",
         description: expenseName,
         amount: expenseAmount
@@ -947,15 +951,3 @@ async function initializeLedger() {
 }
 
 initializeLedger();
-// 8. Initial Display
-
-async function initializeLedger() {
-
-    await loadLedgerData();
-
-    updateDashboard();
-    displayTransactions();
-
-}
-
-
