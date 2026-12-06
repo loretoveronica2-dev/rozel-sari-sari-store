@@ -1,4 +1,4 @@
-﻿
+
 // ======================================
 // ROZEL SARI-SARI STORE
 // LESSON 7: TRANSACTION HISTORY
@@ -6,11 +6,6 @@
 
 
 // 1. Starting Balances
-
-let physicalCash = 0;
-let gcashBalance = 0;
-let mayaBalance = 0;
-let maribankBalance = 0;
 
 let physicalCash = 0;
 let gcashBalance = 0;
@@ -36,6 +31,169 @@ let totalTransactions = 0;
 // 3. Transaction Records
 
 let transactions = [];
+
+/* =================================
+   LESSON 3: LOCAL DATABASE
+   INDEXEDDB SETUP
+================================= */
+
+// Open the local database
+
+const ledgerDatabaseReady = new Promise(function(resolve, reject) {
+
+    let request = indexedDB.open("RozelSariSariStoreDB", 1);
+
+    // Create database storage if it doesn't exist
+    request.onupgradeneeded = function(event) {
+
+        let database = event.target.result;
+
+        if (!database.objectStoreNames.contains("ledger")) {
+
+            database.createObjectStore("ledger", {
+                keyPath: "id"
+            });
+
+        }
+
+    };
+
+    // Database opened successfully
+    request.onsuccess = function(event) {
+
+        resolve(event.target.result);
+
+    };
+
+    // Database opening failed
+    request.onerror = function() {
+
+        reject(request.error);
+
+    };
+
+});
+
+
+/* SAVE LEDGER DATA */
+
+async function saveLedgerData() {
+
+    try {
+
+        let database = await ledgerDatabaseReady;
+
+        let ledgerData = {
+
+            id: "current",
+
+            physicalCash: physicalCash,
+            gcashBalance: gcashBalance,
+            mayaBalance: mayaBalance,
+            maribankBalance: maribankBalance,
+
+            totalSales: totalSales,
+            totalExpenses: totalExpenses,
+            totalFees: totalFees,
+            totalTransactions: totalTransactions,
+
+            transactions: transactions,
+            icePrices: icePrices
+
+        };
+
+        return new Promise(function(resolve, reject) {
+
+            let transaction = database.transaction(
+                ["ledger"],
+                "readwrite"
+            );
+
+            transaction.objectStore("ledger").put(ledgerData);
+
+            transaction.oncomplete = function() {
+                resolve();
+            };
+
+            transaction.onerror = function() {
+                reject(transaction.error);
+            };
+
+        });
+
+    } catch (error) {
+
+        console.error("Unable to save ledger data:", error);
+
+    }
+
+}
+
+
+/* LOAD LEDGER DATA */
+
+async function loadLedgerData() {
+
+    try {
+
+        let database = await ledgerDatabaseReady;
+
+        return new Promise(function(resolve, reject) {
+
+            let transaction = database.transaction(
+                ["ledger"],
+                "readonly"
+            );
+
+            let request = transaction
+                .objectStore("ledger")
+                .get("current");
+
+            request.onsuccess = function() {
+
+                let data = request.result;
+
+                if (data) {
+
+                    physicalCash = data.physicalCash ?? 0;
+                    gcashBalance = data.gcashBalance ?? 0;
+                    mayaBalance = data.mayaBalance ?? 0;
+                    maribankBalance = data.maribankBalance ?? 0;
+
+                    totalSales = data.totalSales ?? 0;
+                    totalExpenses = data.totalExpenses ?? 0;
+                    totalFees = data.totalFees ?? 0;
+                    totalTransactions = data.totalTransactions ?? 0;
+
+                    transactions = Array.isArray(data.transactions)
+                        ? data.transactions
+                        : [];
+
+                    icePrices = data.icePrices ?? {
+                        "1": 0,
+                        "2": 0,
+                        "5": 0
+                    };
+
+                }
+
+                resolve();
+
+            };
+
+            request.onerror = function() {
+                reject(request.error);
+            };
+
+        });
+
+    } catch (error) {
+
+        console.error("Unable to load ledger data:", error);
+
+    }
+
+}
 
 
 // 4. Format Philippine Peso
@@ -74,7 +232,8 @@ function updateDashboard() {
         totalTransactions;
 }
 
-
+    // Automatically save the latest ledger data
+    saveLedgerData();
 // 6. Display Transaction History
 
 function displayTransactions() {
@@ -607,7 +766,7 @@ document.getElementById("icePriceForm").addEventListener("submit", function(even
     icePrices["1"] = pricePerKilo;
     icePrices["2"] = priceTwoKilos;
     icePrices["5"] = priceFiveKilos;
-
+    saveLedgerData();
     alert("Ice prices saved successfully!");
 
 });
@@ -735,9 +894,30 @@ document.getElementById("printingForm").addEventListener("submit", function(even
     document.getElementById("printingForm").reset();
 
 });
-
 // 8. Initial Display
 
-updateDashboard();
+async function initializeLedger() {
 
-displayTransactions();
+    // Load saved information first
+    await loadLedgerData();
+
+    // Display the saved information
+    updateDashboard();
+    displayTransactions();
+
+}
+
+initializeLedger();
+// 8. Initial Display
+
+async function initializeLedger() {
+
+    await loadLedgerData();
+
+    updateDashboard();
+    displayTransactions();
+
+}
+
+// Start the ledger
+initializeLedger();
