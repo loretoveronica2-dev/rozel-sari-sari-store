@@ -377,7 +377,6 @@ document.getElementById("itemForm").addEventListener("submit", function(event) {
 
     transactions.unshift(newTransaction);
 
-
 // Save to local database
 saveLedgerData();
     
@@ -632,7 +631,8 @@ document.getElementById("mayaForm").addEventListener("submit", function(event) {
     };
 
     transactions.unshift(newTransaction);
-
+// Save to local database
+saveLedgerData();
     // Update Dashboard and History
     updateDashboard();
     displayTransactions();
@@ -718,7 +718,8 @@ document.getElementById("maribankForm").addEventListener("submit", function(even
     };
 
     transactions.unshift(newTransaction);
-
+// Save to local database
+saveLedgerData();
     // Update Dashboard and History
     updateDashboard();
     displayTransactions();
@@ -788,7 +789,8 @@ document.getElementById("cashAdjustmentForm").addEventListener("submit", functio
     };
 
     transactions.unshift(newTransaction);
-
+// Save to local database
+saveLedgerData();
     // Update Dashboard and History
     updateDashboard();
     displayTransactions();
@@ -878,7 +880,8 @@ document.getElementById("iceForm").addEventListener("submit", function(event) {
     };
 
     transactions.unshift(newTransaction);
-
+// Save to local database
+saveLedgerData();
     // Update Dashboard and History
     updateDashboard();
     displayTransactions();
@@ -940,7 +943,8 @@ document.getElementById("printingForm").addEventListener("submit", function(even
     };
 
     transactions.unshift(newTransaction);
-
+// Save to local database
+saveLedgerData();
     // Update Dashboard and History
     updateDashboard();
     displayTransactions();
