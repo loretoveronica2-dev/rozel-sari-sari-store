@@ -231,9 +231,6 @@ function updateDashboard() {
     document.getElementById("totalTransactions").textContent =
         totalTransactions;
 }
-
-    // Automatically save the latest ledger data
-    saveLedgerData();
 // 6. Display Transaction History
 
 function displayTransactions() {
@@ -331,6 +328,10 @@ document.getElementById("itemForm").addEventListener("submit", function(event) {
     transactions.unshift(newTransaction);
 
 
+// Save to local database
+saveLedgerData();
+    
+
     // Refresh Dashboard and History
 
     updateDashboard();
@@ -401,8 +402,12 @@ document.getElementById("expenseForm").addEventListener("submit", function(event
         amount: expenseAmount
     };
 
-    // Add to Transaction History
-    transactions.unshift(newTransaction);
+  transactions.unshift(newTransaction);
+
+// Save to local database
+saveLedgerData();
+
+
 
     // Refresh Dashboard and History
     updateDashboard();
@@ -919,5 +924,4 @@ async function initializeLedger() {
 
 }
 
-// Start the ledger
-initializeLedger();
+
