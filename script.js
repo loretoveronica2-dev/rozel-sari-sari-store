@@ -302,7 +302,21 @@ function displayTransactions() {
     });
 
 }
+// DAILY HISTORY FILTER
 
+document.getElementById("historyDate").addEventListener("change", function() {
+
+    displayTransactions();
+
+});
+
+document.getElementById("clearHistoryFilter").addEventListener("click", function() {
+
+    document.getElementById("historyDate").value = "";
+
+    displayTransactions();
+
+});
 
 // 7. Add Item Sold Transaction
 
