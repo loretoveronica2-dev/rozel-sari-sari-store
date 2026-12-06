@@ -201,7 +201,19 @@ async function loadLedgerData() {
 function formatPeso(amount) {
     return "₱" + amount.toFixed(2);
 }
+// Get today's date in YYYY-MM-DD format
 
+function getDateKey(date) {
+
+    let year = date.getFullYear();
+
+    let month = String(date.getMonth() + 1).padStart(2, "0");
+
+    let day = String(date.getDate()).padStart(2, "0");
+
+    return year + "-" + month + "-" + day;
+
+}
 
 // 5. Update Dashboard
 
