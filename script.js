@@ -250,20 +250,39 @@ function displayTransactions() {
     let transactionList =
         document.getElementById("transactionList");
 
+    let historyDate =
+        document.getElementById("historyDate").value;
+
     transactionList.innerHTML = "";
 
-    if (transactions.length === 0) {
+    // Filter transactions by selected date
+    let filteredTransactions = transactions.filter(function(transaction) {
+
+        // Use dateKey for new records
+        if (transaction.dateKey) {
+            return historyDate === "" ||
+                   transaction.dateKey === historyDate;
+        }
+
+        // Keep older records visible under All Dates
+        return historyDate === "";
+
+    });
+
+    if (filteredTransactions.length === 0) {
 
         transactionList.innerHTML = `
             <tr>
-                <td colspan="4">No transactions yet.</td>
+                <td colspan="4">
+                    No transactions found for this date.
+                </td>
             </tr>
         `;
 
         return;
     }
 
-    transactions.forEach(function(transaction) {
+    filteredTransactions.forEach(function(transaction) {
 
         let row = document.createElement("tr");
 
@@ -277,6 +296,7 @@ function displayTransactions() {
         transactionList.appendChild(row);
 
     });
+
 }
 
 
