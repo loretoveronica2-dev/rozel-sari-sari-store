@@ -493,12 +493,14 @@ document.getElementById("gcashForm").addEventListener("submit", function(event) 
         amount: gcashAmount
     };
 
-    transactions.unshift(newTransaction);
+  transactions.unshift(newTransaction);
 
-    // Update Dashboard and History
-    updateDashboard();
-    displayTransactions();
+// Save to local database
+saveLedgerData();
 
+// Update Dashboard and History
+updateDashboard();
+displayTransactions();
     alert("GCash transaction recorded successfully!");
 
     // Clear form
