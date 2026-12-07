@@ -442,7 +442,8 @@ document.getElementById("balanceForm").addEventListener("submit", async function
     gcashBalance = parseFloat(document.getElementById("newGcashBalance").value);
     mayaBalance = parseFloat(document.getElementById("newMayaBalance").value);
     maribankBalance = parseFloat(document.getElementById("newMaribankBalance").value);
-
+iceBalance = parseFloat(document.getElementById("newIceBalance").value);
+printingBalance = parseFloat(document.getElementById("newPrintingBalance").value);
     await saveLedgerData();
 
     updateDashboard();
