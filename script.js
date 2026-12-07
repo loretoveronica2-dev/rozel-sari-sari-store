@@ -256,18 +256,30 @@ function displayTransactions() {
     transactionList.innerHTML = "";
 
     // Filter transactions by selected date
-    let filteredTransactions = transactions.filter(function(transaction) {
+ // Filter transactions by selected date
+let filteredTransactions = transactions.filter(function(transaction) {
 
-        // Use dateKey for new records
-        if (transaction.dateKey) {
-            return historyDate === "" ||
-                   transaction.dateKey === historyDate;
+    // Use dateKey for newer transactions
+    let transactionDateKey = transaction.dateKey;
+
+    // Recover the date for older transactions
+    if (!transactionDateKey && transaction.date) {
+        let parsedDate = new Date(transaction.date);
+
+        if (!isNaN(parsedDate.getTime())) {
+            transactionDateKey = getDateKey(parsedDate);
         }
+    }
 
-        // Keep older records visible under All Dates
-        return historyDate === "";
+    // Show everything when All Dates is selected
+    if (historyDate === "") {
+        return true;
+    }
 
-    });
+    // Match the selected date
+    return transactionDateKey === historyDate;
+
+});
 
    if (filteredTransactions.length === 0) {
 
