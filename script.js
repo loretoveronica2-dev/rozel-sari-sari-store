@@ -457,6 +457,7 @@ function applyTransactionEffect(transaction) {
 
     totalTransactions++;
 }
+
 // 6. Display Transaction History
 
 function displayTransactions() {
@@ -490,7 +491,60 @@ function displayTransactions() {
         return matchesDateKey || matchesDisplayedDate;
 
     });
-    // CHECK ORIGINAL FEE BEFORE REVERSING
+
+    // Update the history summary
+    updateHistorySummary(filteredTransactions);
+
+    if (filteredTransactions.length === 0) {
+
+        let message = historyDate
+            ? "📭 No data recorded for this day."
+            : "No transactions yet.";
+
+        transactionList.innerHTML = `
+            <tr>
+                <td colspan="5" class="no-data-message">
+                    ${message}
+                </td>
+            </tr>
+        `;
+
+        return;
+    }
+
+    filteredTransactions.forEach(function(transaction) {
+
+        let row = document.createElement("tr");
+
+        let transactionIndex = transactions.indexOf(transaction);
+
+        row.innerHTML = `
+            <td>${transaction.date}</td>
+            <td>${transaction.type}</td>
+            <td>${transaction.description}</td>
+            <td>${formatPeso(Number(transaction.amount) || 0)}</td>
+            <td>
+                <button type="button" class="edit-transaction"
+                    data-index="${transactionIndex}">
+                    ✏️ Edit
+                </button>
+
+                <button type="button" class="delete-transaction"
+                    data-index="${transactionIndex}">
+                    🗑️ Delete
+                </button>
+            </td>
+        `;
+
+        transactionList.appendChild(row);
+
+    });
+
+}
+
+
+// CHECK ORIGINAL FEE BEFORE REVERSING
+
 function checkOriginalFee(transaction) {
 
     let isWalletTransaction =
@@ -519,7 +573,10 @@ function checkOriginalFee(transaction) {
 
     return true;
 }
+
+
 // DELETE TRANSACTION
+
 async function deleteTransaction(index) {
 
     let transaction = transactions[index];
@@ -530,18 +587,18 @@ async function deleteTransaction(index) {
         "Are you sure you want to delete this transaction?"
     );
 
-  if (!confirmDelete) return;
+    if (!confirmDelete) return;
 
-// Check the original fee before reversing
-if (!checkOriginalFee(transaction)) return;
+    // Check original fee
+    if (!checkOriginalFee(transaction)) return;
 
-// Reverse the transaction's effect on balances
-reverseTransactionEffect(transaction);
+    // Reverse transaction effect
+    reverseTransactionEffect(transaction);
 
-    // Remove transaction from history
+    // Remove transaction
     transactions.splice(index, 1);
 
-    // Update dashboard and history
+    // Refresh dashboard and history
     updateDashboard();
     displayTransactions();
 
@@ -549,61 +606,163 @@ reverseTransactionEffect(transaction);
     await saveLedgerData();
 
     alert("Transaction deleted successfully!");
+
 }
-    // Update the history summary
-    updateHistorySummary(filteredTransactions);
 
-    if (filteredTransactions.length === 0) {
+// EDIT TRANSACTION
 
-        let message = historyDate
-            ? "📭 No data recorded for this day."
-            : "No transactions yet.";
+async function editTransaction(index) {
 
-        transactionList.innerHTML = `
-            <tr>
-                <td colspan="5" class="no-data-message">
-                    ${message}
-                </td>
-            </tr>
-        `;
+    let transaction = transactions[index];
+
+    if (!transaction) return;
+
+    // Check original fee before editing
+    if (!checkOriginalFee(transaction)) return;
+
+    let newDescription = prompt(
+        "Edit transaction description:",
+        transaction.description
+    );
+
+    if (newDescription === null) return;
+
+    newDescription = newDescription.trim();
+
+    if (newDescription === "") {
+        alert("Description cannot be empty.");
+        return;
+    }
+
+    let newAmountInput = prompt(
+        "Edit transaction amount:",
+        transaction.amount
+    );
+
+    if (newAmountInput === null) return;
+
+    let newAmount = Number(newAmountInput);
+
+    if (!Number.isFinite(newAmount) || newAmount <= 0) {
+        alert("Please enter a valid amount greater than zero.");
+        return;
+    }
+
+    let oldTransaction = { ...transaction };
+
+   
+    // Temporarily reverse the old transaction
+    reverseTransactionEffect(oldTransaction);
+
+    // Check whether the edited transaction is affordable
+    let type = oldTransaction.type;
+    let hasEnoughBalance = true;
+
+    if (type === "Expense" || type === "Cash Removed") {
+        hasEnoughBalance = physicalCash >= newAmount;
+    }
+
+    else if (type.startsWith("GCash - Cash In")) {
+        hasEnoughBalance = gcashBalance >= newAmount;
+    }
+
+    else if (type.startsWith("Maya - Cash In")) {
+        hasEnoughBalance = mayaBalance >= newAmount;
+    }
+
+    else if (type.startsWith("MariBank - Cash In")) {
+        hasEnoughBalance = maribankBalance >= newAmount;
+    }
+
+    else if (
+        type.startsWith("GCash - Cash Out") ||
+        type.startsWith("Maya - Cash Out") ||
+        type.startsWith("MariBank - Cash Out")
+    ) {
+        hasEnoughBalance = physicalCash >= newAmount;
+    }
+
+    if (!hasEnoughBalance) {
+
+        // Restore the original transaction
+        applyTransactionEffect(oldTransaction);
+
+        alert("Not enough balance for this edited transaction.");
 
         return;
     }
 
-    filteredTransactions.forEach(function(transaction) {
+    // Prepare edited transaction
+    let editedTransaction = {
+        ...oldTransaction,
+        description: newDescription,
+        amount: newAmount
+    };
 
-        let row = document.createElement("tr");
-
-     
-let transactionIndex = transactions.indexOf(transaction);
-
-row.innerHTML = `
-    <td>${transaction.date}</td>
-    <td>${transaction.type}</td>
-    <td>${transaction.description}</td>
-    <td>${formatPeso(Number(transaction.amount) || 0)}</td>
-    <td>
-        <button type="button" class="edit-transaction"
-            data-index="${transactionIndex}">
-            ✏️ Edit
-        </button>
-
-        <button type="button" class="delete-transaction"
-            data-index="${transactionIndex}">
-            🗑️ Delete
-        </button>
-    </td>
-`;
+    // Apply edited transaction
+    applyTransactionEffect(editedTransaction);
 
 
-        transactionList.appendChild(row);
+    // Replace original record
+    transactions[index] = editedTransaction;
 
-    });
+    // Save and refresh
+    await saveLedgerData();
 
+    updateDashboard();
+    displayTransactions();
+
+    alert("Transaction updated successfully!");
 }
 
 
+// CONNECT DELETE BUTTON
 
+document.getElementById("transactionList").addEventListener("click", function(event) {
+
+    let deleteButton = event.target.closest(".delete-transaction");
+
+    if (deleteButton) {
+
+        let index = Number(deleteButton.dataset.index);
+
+        deleteTransaction(index);
+
+    }
+
+});
+
+// CONNECT EDIT AND DELETE BUTTONS
+
+document.getElementById("transactionList").addEventListener("click", function(event) {
+
+    let index;
+
+    // DELETE BUTTON
+    let deleteButton = event.target.closest(".delete-transaction");
+
+    if (deleteButton) {
+
+        index = Number(deleteButton.dataset.index);
+
+        deleteTransaction(index);
+
+        return;
+    }
+
+    // EDIT BUTTON
+    let editButton = event.target.closest(".edit-transaction");
+
+    if (editButton) {
+
+        index = Number(editButton.dataset.index);
+
+        editTransaction(index);
+
+        return;
+    }
+
+});
 
 // ======================================
 // TRANSACTION HISTORY SUMMARY
