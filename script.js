@@ -256,28 +256,27 @@ function displayTransactions() {
     transactionList.innerHTML = "";
 
     // Filter transactions by selected date
- // Filter transactions by selected date
+// Filter transactions by selected date
+
 let filteredTransactions = transactions.filter(function(transaction) {
 
-    // Use dateKey for newer transactions
-    let transactionDateKey = transaction.dateKey;
-
-    // Recover the date for older transactions
-    if (!transactionDateKey && transaction.date) {
-        let parsedDate = new Date(transaction.date);
-
-        if (!isNaN(parsedDate.getTime())) {
-            transactionDateKey = getDateKey(parsedDate);
-        }
-    }
-
-    // Show everything when All Dates is selected
     if (historyDate === "") {
         return true;
     }
 
-    // Match the selected date
-    return transactionDateKey === historyDate;
+    let matchesDateKey = transaction.dateKey === historyDate;
+    let matchesDisplayedDate = false;
+
+    if (transaction.date) {
+        let parsedDate = new Date(transaction.date);
+
+        if (!isNaN(parsedDate.getTime())) {
+            matchesDisplayedDate =
+                getDateKey(parsedDate) === historyDate;
+        }
+    }
+
+    return matchesDateKey || matchesDisplayedDate;
 
 });
 
