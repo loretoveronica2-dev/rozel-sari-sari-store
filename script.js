@@ -1290,13 +1290,13 @@ printingBalance += printingAmount;
         timeStyle: "short"
     });
 
-    // Create transaction record
-    let newTransaction = {
-        date: dateTime, dateKey: getDateKey(currentDate),
-        type: printingType,
-        description: printingDescription,
-        amount: printingAmount
-    };
+ let newTransaction = {
+    date: dateTime,
+    dateKey: getDateKey(currentDate),
+    type: printingType,
+    description: printingDescription,
+    amount: printingAmount
+};
 
     transactions.unshift(newTransaction);
 // Save to local database
