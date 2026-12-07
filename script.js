@@ -490,7 +490,34 @@ function displayTransactions() {
         return matchesDateKey || matchesDisplayedDate;
 
     });
+// DELETE TRANSACTION
+async function deleteTransaction(index) {
 
+    let transaction = transactions[index];
+
+    if (!transaction) return;
+
+    let confirmDelete = confirm(
+        "Are you sure you want to delete this transaction?"
+    );
+
+    if (!confirmDelete) return;
+
+    // Reverse the transaction's effect on balances
+    reverseTransactionEffect(transaction);
+
+    // Remove transaction from history
+    transactions.splice(index, 1);
+
+    // Update dashboard and history
+    updateDashboard();
+    displayTransactions();
+
+    // Save changes
+    await saveLedgerData();
+
+    alert("Transaction deleted successfully!");
+}
     // Update the history summary
     updateHistorySummary(filteredTransactions);
 
