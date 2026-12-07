@@ -296,7 +296,7 @@ function displayTransactions() {
 
         transactionList.innerHTML = `
             <tr>
-                <td colspan="4" class="no-data-message">
+                <td colspan="5" class="no-data-message">
                     ${message}
                 </td>
             </tr>
@@ -309,12 +309,27 @@ function displayTransactions() {
 
         let row = document.createElement("tr");
 
-        row.innerHTML = `
-            <td>${transaction.date}</td>
-            <td>${transaction.type}</td>
-            <td>${transaction.description}</td>
-            <td>${formatPeso(Number(transaction.amount) || 0)}</td>
-        `;
+     
+let transactionIndex = transactions.indexOf(transaction);
+
+row.innerHTML = `
+    <td>${transaction.date}</td>
+    <td>${transaction.type}</td>
+    <td>${transaction.description}</td>
+    <td>${formatPeso(Number(transaction.amount) || 0)}</td>
+    <td>
+        <button type="button" class="edit-transaction"
+            data-index="${transactionIndex}">
+            ✏️ Edit
+        </button>
+
+        <button type="button" class="delete-transaction"
+            data-index="${transactionIndex}">
+            🗑️ Delete
+        </button>
+    </td>
+`;
+
 
         transactionList.appendChild(row);
 
