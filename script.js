@@ -357,6 +357,106 @@ function reverseTransactionEffect(transaction) {
 
     totalTransactions--;
 }
+// ======================================
+// APPLY TRANSACTION EFFECT
+// ======================================
+
+function applyTransactionEffect(transaction) {
+
+    let amount = Number(transaction.amount) || 0;
+    let fee = Number(transaction.fee) || 0;
+    let type = transaction.type;
+
+    if (type === "Item Sold") {
+        physicalCash += amount;
+        totalSales += amount;
+    }
+
+    else if (type === "Expense") {
+        physicalCash -= amount;
+        totalExpenses += amount;
+    }
+
+    else if (type.startsWith("GCash - ")) {
+        let action = type.replace("GCash - ", "");
+
+        if (action === "Cash In") {
+            physicalCash += amount;
+            gcashBalance -= amount;
+        }
+        else if (action === "Cash Out") {
+            physicalCash -= amount;
+            gcashBalance += amount;
+        }
+        else if (action === "Payment") {
+            gcashBalance += amount;
+        }
+
+        physicalCash += fee;
+        totalFees += fee;
+    }
+
+    else if (type.startsWith("Maya - ")) {
+        let action = type.replace("Maya - ", "");
+
+        if (action === "Cash In") {
+            physicalCash += amount;
+            mayaBalance -= amount;
+        }
+        else if (action === "Cash Out") {
+            physicalCash -= amount;
+            mayaBalance += amount;
+        }
+        else if (action === "Payment") {
+            mayaBalance += amount;
+        }
+
+        physicalCash += fee;
+        totalFees += fee;
+    }
+
+    else if (type.startsWith("MariBank - ")) {
+        let action = type.replace("MariBank - ", "");
+
+        if (action === "Cash In") {
+            physicalCash += amount;
+            maribankBalance -= amount;
+        }
+        else if (action === "Cash Out") {
+            physicalCash -= amount;
+            maribankBalance += amount;
+        }
+        else if (action === "Payment") {
+            maribankBalance += amount;
+        }
+
+        physicalCash += fee;
+        totalFees += fee;
+    }
+
+    else if (type === "Cash Added") {
+        physicalCash += amount;
+    }
+
+    else if (type === "Cash Removed") {
+        physicalCash -= amount;
+    }
+
+    else if (type === "Ice Sold") {
+        iceBalance += amount;
+        totalSales += amount;
+    }
+
+    else if (
+        type.toLowerCase().includes("print") ||
+        type.toLowerCase().includes("photocopy")
+    ) {
+        printingBalance += amount;
+        totalSales += amount;
+    }
+
+    totalTransactions++;
+}
 // 6. Display Transaction History
 
 function displayTransactions() {
@@ -700,12 +800,10 @@ document.getElementById("expenseForm").addEventListener("submit", function(event
 let newTransaction = {
     date: dateTime,
     dateKey: getDateKey(currentDate),
-    type: "GCash - " + gcashType,
-    description: gcashDescription,
-    amount: gcashAmount,
-    fee: gcashFee
+    type: "Expense",
+    description: expenseName,
+    amount: expenseAmount
 };
-
   transactions.unshift(newTransaction);
 
 // Save to local database
@@ -789,14 +887,14 @@ document.getElementById("gcashForm").addEventListener("submit", function(event) 
         timeStyle: "short"
     });
 
-    // Create transaction record
-    let newTransaction = {
-        date: dateTime, dateKey: getDateKey(currentDate),
-        type: "GCash - " + gcashType,
-        description: gcashDescription,
-        amount: gcashAmount
-    };
-
+   let newTransaction = {
+    date: dateTime,
+    dateKey: getDateKey(currentDate),
+    type: "GCash - " + gcashType,
+    description: gcashDescription,
+    amount: gcashAmount,
+    fee: gcashFee
+};
   transactions.unshift(newTransaction);
 
 // Save to local database
