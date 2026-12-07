@@ -316,7 +316,10 @@ function displayTransactions() {
 }
 
 
+
+// ======================================
 // TRANSACTION HISTORY SUMMARY
+// ======================================
 
 function updateHistorySummary(filteredTransactions) {
 
@@ -327,24 +330,39 @@ function updateHistorySummary(filteredTransactions) {
 
     filteredTransactions.forEach(function(transaction) {
 
-        let type = transaction.type.toLowerCase();
+        let type = String(transaction.type || "").toLowerCase();
+        let amount = Number(transaction.amount) || 0;
 
         if (
             type.includes("item sold") ||
             type.includes("ice") ||
             type.includes("printing") ||
-            type.includes("photocopy")
+            type.includes("photocopy") ||
+            type.includes("print")
         ) {
-            sales += Number(transaction.amount) || 0;
+            sales += amount;
         }
         else if (type.includes("expense")) {
-            expenses += Number(transaction.amount) || 0;
+            expenses += amount;
         }
         else {
             otherCount++;
         }
 
     });
+
+    // UPDATE SUMMARY CARDS
+
+    document.getElementById("historyTotalTransactions").textContent = totalCount;
+
+    document.getElementById("historyTotalSales").textContent = formatPeso(sales);
+
+    document.getElementById("historyTotalExpenses").textContent = formatPeso(expenses);
+
+    document.getElementById("historyOtherTransactions").textContent = otherCount;
+
+}
+
 
     document.getElementById("historyTotalTransactions").textContent =
         totalCount;
