@@ -989,8 +989,8 @@ document.getElementById("iceForm").addEventListener("submit", function(event) {
     let pricePerPack = icePrices[iceSize];
     let totalAmount = pricePerPack * iceQuantity;
 
-    // Add sale to Physical Cash
-    physicalCash += totalAmount;
+  // Add sale to Ice Balance
+iceBalance += totalAmount;
 
     // Update Daily Summary
     totalSales += totalAmount;
