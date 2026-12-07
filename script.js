@@ -982,16 +982,12 @@ saveLedgerData();
 
 });
 // 8. Initial Display
-
 async function initializeLedger() {
-
-    // Load saved information first
     await loadLedgerData();
 
-    // Display the saved information
     updateDashboard();
+    updateBalanceForm();
     displayTransactions();
-
 }
 
 initializeLedger();
