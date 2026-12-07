@@ -430,6 +430,8 @@ function updateBalanceForm() {
     document.getElementById("newGcashBalance").value = gcashBalance.toFixed(2);
     document.getElementById("newMayaBalance").value = mayaBalance.toFixed(2);
     document.getElementById("newMaribankBalance").value = maribankBalance.toFixed(2);
+    document.getElementById("newIceBalance").value = iceBalance.toFixed(2);
+document.getElementById("newPrintingBalance").value = printingBalance.toFixed(2);
 }
 
 document.getElementById("balanceForm").addEventListener("submit", async function(event) {
