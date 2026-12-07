@@ -11,7 +11,10 @@ let physicalCash = 0;
 let gcashBalance = 0;
 let mayaBalance = 0;
 let maribankBalance = 0;
+// SEPARATE BUSINESS BALANCES
 
+let iceBalance = 0;
+let printingBalance = 0;
 
 // ICE SELLING PRICES
 let icePrices = {
@@ -92,6 +95,8 @@ async function saveLedgerData() {
             mayaBalance: mayaBalance,
             maribankBalance: maribankBalance,
 
+            iceBalance: iceBalance,
+printingBalance: printingBalance,
             totalSales: totalSales,
             totalExpenses: totalExpenses,
             totalFees: totalFees,
@@ -159,7 +164,8 @@ async function loadLedgerData() {
                     gcashBalance = data.gcashBalance ?? 0;
                     mayaBalance = data.mayaBalance ?? 0;
                     maribankBalance = data.maribankBalance ?? 0;
-
+iceBalance = data.iceBalance ?? 0;
+printingBalance = data.printingBalance ?? 0;
                     totalSales = data.totalSales ?? 0;
                     totalExpenses = data.totalExpenses ?? 0;
                     totalFees = data.totalFees ?? 0;
