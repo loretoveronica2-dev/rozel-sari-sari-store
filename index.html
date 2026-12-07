@@ -626,6 +626,7 @@
 
 </section>
 
+
 <!-- TRANSACTION HISTORY -->
 
 <section class="history-section">
@@ -635,27 +636,21 @@
     <div class="card">
 
         <!-- DAILY HISTORY FILTER -->
-
         <div class="history-filter">
 
             <label for="historyDate">
                 📅 View Transactions by Date:
             </label>
 
-            <input
-                type="date"
-                id="historyDate"
-            >
+            <input type="date" id="historyDate">
 
             <button type="button" id="clearHistoryFilter">
                 Show All Dates
             </button>
 
         </div>
-        <div class="history-header">
-            <h3>Recent Transactions</h3>
-                    <!-- TRANSACTION HISTORY SUMMARY -->
 
+        <!-- TRANSACTION HISTORY SUMMARY -->
         <div class="history-summary">
 
             <div class="summary-card">
@@ -679,9 +674,14 @@
             </div>
 
         </div>
+
+        <!-- HISTORY HEADER -->
+        <div class="history-header">
+            <h3>Recent Transactions</h3>
             <p>Keep track of your store activities.</p>
         </div>
 
+        <!-- TRANSACTION TABLE -->
         <div class="table-container">
 
             <table id="transactionTable">
@@ -712,6 +712,7 @@
     </div>
 
 </section>
+
 
     <!-- JAVASCRIPT -->
     <script src="script.js"></script>
