@@ -490,6 +490,35 @@ function displayTransactions() {
         return matchesDateKey || matchesDisplayedDate;
 
     });
+    // CHECK ORIGINAL FEE BEFORE REVERSING
+function checkOriginalFee(transaction) {
+
+    let isWalletTransaction =
+        transaction.type.startsWith("GCash - ") ||
+        transaction.type.startsWith("Maya - ") ||
+        transaction.type.startsWith("MariBank - ");
+
+    if (isWalletTransaction && transaction.fee === undefined) {
+
+        let enteredFee = prompt(
+            "This older transaction has no saved fee. Enter its original fee (or 0 if there was no fee):",
+            "0"
+        );
+
+        if (enteredFee === null) return false;
+
+        let fee = Number(enteredFee);
+
+        if (!Number.isFinite(fee) || fee < 0) {
+            alert("Please enter a valid fee.");
+            return false;
+        }
+
+        transaction.fee = fee;
+    }
+
+    return true;
+}
 // DELETE TRANSACTION
 async function deleteTransaction(index) {
 
