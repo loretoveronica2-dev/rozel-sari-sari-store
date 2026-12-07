@@ -250,7 +250,113 @@ document.getElementById("printingBalance").textContent = formatPeso(printingBala
     document.getElementById("totalTransactions").textContent =
         totalTransactions;
 }
+// ======================================
+// UNDO TRANSACTION EFFECT
+// ======================================
 
+function reverseTransactionEffect(transaction) {
+
+    let amount = Number(transaction.amount) || 0;
+    let fee = Number(transaction.fee) || 0;
+    let type = transaction.type;
+
+    // ITEM SOLD
+    if (type === "Item Sold") {
+        physicalCash -= amount;
+        totalSales -= amount;
+    }
+
+    // STORE EXPENSE
+    else if (type === "Expense") {
+        physicalCash += amount;
+        totalExpenses -= amount;
+    }
+
+    // GCASH
+    else if (type.startsWith("GCash - ")) {
+        let action = type.replace("GCash - ", "");
+
+        if (action === "Cash In") {
+            physicalCash -= amount;
+            gcashBalance += amount;
+        }
+        else if (action === "Cash Out") {
+            physicalCash += amount;
+            gcashBalance -= amount;
+        }
+        else if (action === "Payment") {
+            gcashBalance -= amount;
+        }
+
+        physicalCash -= fee;
+        totalFees -= fee;
+    }
+
+    // MAYA
+    else if (type.startsWith("Maya - ")) {
+        let action = type.replace("Maya - ", "");
+
+        if (action === "Cash In") {
+            physicalCash -= amount;
+            mayaBalance += amount;
+        }
+        else if (action === "Cash Out") {
+            physicalCash += amount;
+            mayaBalance -= amount;
+        }
+        else if (action === "Payment") {
+            mayaBalance -= amount;
+        }
+
+        physicalCash -= fee;
+        totalFees -= fee;
+    }
+
+    // MARIBANK
+    else if (type.startsWith("MariBank - ")) {
+        let action = type.replace("MariBank - ", "");
+
+        if (action === "Cash In") {
+            physicalCash -= amount;
+            maribankBalance += amount;
+        }
+        else if (action === "Cash Out") {
+            physicalCash += amount;
+            maribankBalance -= amount;
+        }
+        else if (action === "Payment") {
+            maribankBalance -= amount;
+        }
+
+        physicalCash -= fee;
+        totalFees -= fee;
+    }
+
+    // CASH ADJUSTMENT
+    else if (type === "Cash Added") {
+        physicalCash -= amount;
+    }
+    else if (type === "Cash Removed") {
+        physicalCash += amount;
+    }
+
+    // ICE SOLD
+    else if (type === "Ice Sold") {
+        iceBalance -= amount;
+        totalSales -= amount;
+    }
+
+    // PRINTING
+    else if (
+        type.toLowerCase().includes("print") ||
+        type.toLowerCase().includes("photocopy")
+    ) {
+        printingBalance -= amount;
+        totalSales -= amount;
+    }
+
+    totalTransactions--;
+}
 // 6. Display Transaction History
 
 function displayTransactions() {
@@ -771,13 +877,14 @@ document.getElementById("mayaForm").addEventListener("submit", function(event) {
         timeStyle: "short"
     });
 
-    // Create transaction record
-    let newTransaction = {
-        date: dateTime, dateKey: getDateKey(currentDate),
-        type: "Maya - " + mayaType,
-        description: mayaDescription,
-        amount: mayaAmount
-    };
+   let newTransaction = {
+    date: dateTime,
+    dateKey: getDateKey(currentDate),
+    type: "Maya - " + mayaType,
+    description: mayaDescription,
+    amount: mayaAmount,
+    fee: mayaFee
+};
 
     transactions.unshift(newTransaction);
 // Save to local database
@@ -859,12 +966,14 @@ document.getElementById("maribankForm").addEventListener("submit", function(even
     });
 
     // Create transaction record
-    let newTransaction = {
-        date: dateTime, dateKey: getDateKey(currentDate),
-        type: "MariBank - " + maribankType,
-        description: maribankDescription,
-        amount: maribankAmount
-    };
+  let newTransaction = {
+    date: dateTime,
+    dateKey: getDateKey(currentDate),
+    type: "MariBank - " + maribankType,
+    description: maribankDescription,
+    amount: maribankAmount,
+    fee: maribankFee
+};
 
     transactions.unshift(newTransaction);
 // Save to local database
