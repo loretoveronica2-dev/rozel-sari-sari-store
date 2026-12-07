@@ -243,6 +243,7 @@ function updateDashboard() {
     document.getElementById("totalTransactions").textContent =
         totalTransactions;
 }
+
 // 6. Display Transaction History
 
 function displayTransactions() {
@@ -255,33 +256,67 @@ function displayTransactions() {
 
     transactionList.innerHTML = "";
 
-    // Filter transactions by selected date
-// Filter transactions by selected date
+    let filteredTransactions = transactions.filter(function(transaction) {
 
-let filteredTransactions = transactions.filter(function(transaction) {
-
-    if (historyDate === "") {
-        return true;
-    }
-
-    let matchesDateKey = transaction.dateKey === historyDate;
-    let matchesDisplayedDate = false;
-
-    if (transaction.date) {
-        let parsedDate = new Date(transaction.date);
-
-        if (!isNaN(parsedDate.getTime())) {
-            matchesDisplayedDate =
-                getDateKey(parsedDate) === historyDate;
+        if (historyDate === "") {
+            return true;
         }
+
+        let matchesDateKey = transaction.dateKey === historyDate;
+        let matchesDisplayedDate = false;
+
+        if (transaction.date) {
+            let parsedDate = new Date(transaction.date);
+
+            if (!isNaN(parsedDate.getTime())) {
+                matchesDisplayedDate =
+                    getDateKey(parsedDate) === historyDate;
+            }
+        }
+
+        return matchesDateKey || matchesDisplayedDate;
+
+    });
+
+    // Update the history summary
+    updateHistorySummary(filteredTransactions);
+
+    if (filteredTransactions.length === 0) {
+
+        let message = historyDate
+            ? "📭 No data recorded for this day."
+            : "No transactions yet.";
+
+        transactionList.innerHTML = `
+            <tr>
+                <td colspan="4" class="no-data-message">
+                    ${message}
+                </td>
+            </tr>
+        `;
+
+        return;
     }
 
-    return matchesDateKey || matchesDisplayedDate;
+    filteredTransactions.forEach(function(transaction) {
 
-});
-// ======================================
+        let row = document.createElement("tr");
+
+        row.innerHTML = `
+            <td>${transaction.date}</td>
+            <td>${transaction.type}</td>
+            <td>${transaction.description}</td>
+            <td>${formatPeso(Number(transaction.amount) || 0)}</td>
+        `;
+
+        transactionList.appendChild(row);
+
+    });
+
+}
+
+
 // TRANSACTION HISTORY SUMMARY
-// ======================================
 
 function updateHistorySummary(filteredTransactions) {
 
@@ -308,46 +343,23 @@ function updateHistorySummary(filteredTransactions) {
         else {
             otherCount++;
         }
-    });
-updateHistorySummary(filteredTransactions);
-    document.getElementById("historyTotalTransactions").textContent = totalCount;
-    document.getElementById("historyTotalSales").textContent = formatPeso(sales);
-    document.getElementById("historyTotalExpenses").textContent = formatPeso(expenses);
-    document.getElementById("historyOtherTransactions").textContent = otherCount;
-}
-   if (filteredTransactions.length === 0) {
-
-    let message = historyDate
-        ? "📭 No data recorded for this day."
-        : "No transactions yet.";
-
-    transactionList.innerHTML = `
-        <tr>
-            <td colspan="4" class="no-data-message">
-                ${message}
-            </td>
-        </tr>
-    `;
-
-    return;
-}
-
-    filteredTransactions.forEach(function(transaction) {
-
-        let row = document.createElement("tr");
-
-        row.innerHTML = `
-            <td>${transaction.date}</td>
-            <td>${transaction.type}</td>
-            <td>${transaction.description}</td>
-            <td>${formatPeso(transaction.amount)}</td>
-        `;
-
-        transactionList.appendChild(row);
 
     });
 
+    document.getElementById("historyTotalTransactions").textContent =
+        totalCount;
+
+    document.getElementById("historyTotalSales").textContent =
+        formatPeso(sales);
+
+    document.getElementById("historyTotalExpenses").textContent =
+        formatPeso(expenses);
+
+    document.getElementById("historyOtherTransactions").textContent =
+        otherCount;
+
 }
+
 // DAILY HISTORY FILTER
 
 document.getElementById("historyDate").addEventListener("change", function() {
