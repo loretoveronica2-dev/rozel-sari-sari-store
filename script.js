@@ -279,7 +279,42 @@ let filteredTransactions = transactions.filter(function(transaction) {
     return matchesDateKey || matchesDisplayedDate;
 
 });
+// ======================================
+// TRANSACTION HISTORY SUMMARY
+// ======================================
 
+function updateHistorySummary(filteredTransactions) {
+
+    let totalCount = filteredTransactions.length;
+    let sales = 0;
+    let expenses = 0;
+    let otherCount = 0;
+
+    filteredTransactions.forEach(function(transaction) {
+
+        let type = transaction.type.toLowerCase();
+
+        if (
+            type.includes("item sold") ||
+            type.includes("ice") ||
+            type.includes("printing") ||
+            type.includes("photocopy")
+        ) {
+            sales += Number(transaction.amount) || 0;
+        }
+        else if (type.includes("expense")) {
+            expenses += Number(transaction.amount) || 0;
+        }
+        else {
+            otherCount++;
+        }
+    });
+
+    document.getElementById("historyTotalTransactions").textContent = totalCount;
+    document.getElementById("historyTotalSales").textContent = formatPeso(sales);
+    document.getElementById("historyTotalExpenses").textContent = formatPeso(expenses);
+    document.getElementById("historyOtherTransactions").textContent = otherCount;
+}
    if (filteredTransactions.length === 0) {
 
     let message = historyDate
