@@ -317,7 +317,33 @@ document.getElementById("clearHistoryFilter").addEventListener("click", function
     displayTransactions();
 
 });
+// ======================================
+// BALANCE MANAGEMENT
+// ======================================
 
+function updateBalanceForm() {
+    document.getElementById("newPhysicalCash").value = physicalCash.toFixed(2);
+    document.getElementById("newGcashBalance").value = gcashBalance.toFixed(2);
+    document.getElementById("newMayaBalance").value = mayaBalance.toFixed(2);
+    document.getElementById("newMaribankBalance").value = maribankBalance.toFixed(2);
+}
+
+document.getElementById("balanceForm").addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    physicalCash = parseFloat(document.getElementById("newPhysicalCash").value);
+    gcashBalance = parseFloat(document.getElementById("newGcashBalance").value);
+    mayaBalance = parseFloat(document.getElementById("newMayaBalance").value);
+    maribankBalance = parseFloat(document.getElementById("newMaribankBalance").value);
+
+    await saveLedgerData();
+
+    updateDashboard();
+
+    alert("All balances updated successfully!");
+
+});
 // 7. Add Item Sold Transaction
 
 document.getElementById("itemForm").addEventListener("submit", function(event) {
