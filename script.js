@@ -530,10 +530,13 @@ async function deleteTransaction(index) {
         "Are you sure you want to delete this transaction?"
     );
 
-    if (!confirmDelete) return;
+  if (!confirmDelete) return;
 
-    // Reverse the transaction's effect on balances
-    reverseTransactionEffect(transaction);
+// Check the original fee before reversing
+if (!checkOriginalFee(transaction)) return;
+
+// Reverse the transaction's effect on balances
+reverseTransactionEffect(transaction);
 
     // Remove transaction from history
     transactions.splice(index, 1);
