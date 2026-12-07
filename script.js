@@ -1276,8 +1276,8 @@ document.getElementById("printingForm").addEventListener("submit", function(even
     }
 
     // Add payment to Physical Cash
-    physicalCash += printingAmount;
-
+// Add payment to Printing Balance
+printingBalance += printingAmount;
     // Update Daily Summary
     totalSales += printingAmount;
     totalTransactions++;
