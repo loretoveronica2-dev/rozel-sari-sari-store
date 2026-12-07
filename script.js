@@ -309,7 +309,7 @@ function updateHistorySummary(filteredTransactions) {
             otherCount++;
         }
     });
-
+updateHistorySummary(filteredTransactions);
     document.getElementById("historyTotalTransactions").textContent = totalCount;
     document.getElementById("historyTotalSales").textContent = formatPeso(sales);
     document.getElementById("historyTotalExpenses").textContent = formatPeso(expenses);
