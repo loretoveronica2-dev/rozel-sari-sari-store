@@ -236,7 +236,8 @@ function updateDashboard() {
 
     document.getElementById("maribankBalance").textContent =
         formatPeso(maribankBalance);
-
+document.getElementById("iceBalance").textContent = formatPeso(iceBalance);
+document.getElementById("printingBalance").textContent = formatPeso(printingBalance);
     document.getElementById("totalSales").textContent =
         formatPeso(totalSales);
 
