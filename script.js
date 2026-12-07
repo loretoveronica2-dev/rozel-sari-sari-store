@@ -591,13 +591,14 @@ document.getElementById("expenseForm").addEventListener("submit", function(event
         timeStyle: "short"
     });
 
-    // Create transaction record
-    let newTransaction = {
-        date: dateTime, dateKey: getDateKey(currentDate),
-        type: "Expense",
-        description: expenseName,
-        amount: expenseAmount
-    };
+let newTransaction = {
+    date: dateTime,
+    dateKey: getDateKey(currentDate),
+    type: "GCash - " + gcashType,
+    description: gcashDescription,
+    amount: gcashAmount,
+    fee: gcashFee
+};
 
   transactions.unshift(newTransaction);
 
