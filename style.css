@@ -702,3 +702,54 @@ img {
     max-width: 100%;
     height: auto;
 }
+/* =================================
+   TRANSACTION HISTORY SUMMARY
+================================= */
+
+.history-summary {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.history-summary .summary-card {
+    background: #fff5f8;
+    border: 1px solid #f5d5e1;
+    border-radius: 12px;
+    padding: 18px;
+    text-align: center;
+}
+
+.history-summary .summary-card h3 {
+    font-size: 14px;
+    margin-bottom: 10px;
+    color: #70465a;
+}
+
+.history-summary .summary-card p {
+    font-size: 22px;
+    font-weight: bold;
+    color: #d45d87;
+    margin: 0;
+}
+
+/* Mobile layout */
+@media (max-width: 600px) {
+    .history-summary {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .history-summary .summary-card {
+        padding: 14px 8px;
+    }
+
+    .history-summary .summary-card h3 {
+        font-size: 12px;
+    }
+
+    .history-summary .summary-card p {
+        font-size: 18px;
+    }
+}
