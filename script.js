@@ -317,6 +317,7 @@ function displayTransactions() {
 
 
 
+
 // ======================================
 // TRANSACTION HISTORY SUMMARY
 // ======================================
@@ -328,11 +329,13 @@ function updateHistorySummary(filteredTransactions) {
     let expenses = 0;
     let otherCount = 0;
 
+    // Calculate transaction totals
     filteredTransactions.forEach(function(transaction) {
 
         let type = String(transaction.type || "").toLowerCase();
         let amount = Number(transaction.amount) || 0;
 
+        // SALES
         if (
             type.includes("item sold") ||
             type.includes("ice") ||
@@ -340,30 +343,28 @@ function updateHistorySummary(filteredTransactions) {
             type.includes("photocopy") ||
             type.includes("print")
         ) {
+
             sales += amount;
+
         }
+
+        // EXPENSES
         else if (type.includes("expense")) {
+
             expenses += amount;
+
         }
+
+        // OTHER TRANSACTIONS
         else {
+
             otherCount++;
+
         }
 
     });
 
-    // UPDATE SUMMARY CARDS
-
-    document.getElementById("historyTotalTransactions").textContent = totalCount;
-
-    document.getElementById("historyTotalSales").textContent = formatPeso(sales);
-
-    document.getElementById("historyTotalExpenses").textContent = formatPeso(expenses);
-
-    document.getElementById("historyOtherTransactions").textContent = otherCount;
-
-}
-
-
+    // DISPLAY SUMMARY
     document.getElementById("historyTotalTransactions").textContent =
         totalCount;
 
@@ -377,6 +378,26 @@ function updateHistorySummary(filteredTransactions) {
         otherCount;
 
 }
+
+
+// ======================================
+// DAILY HISTORY FILTER
+// ======================================
+
+document.getElementById("historyDate").addEventListener("change", function() {
+
+    displayTransactions();
+
+});
+
+document.getElementById("clearHistoryFilter").addEventListener("click", function() {
+
+    document.getElementById("historyDate").value = "";
+
+    displayTransactions();
+
+});
+
 
 // DAILY HISTORY FILTER
 
