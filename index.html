@@ -566,12 +566,19 @@
             <label for="cashAdjustmentType">
                 Adjustment Type
             </label>
+<label for="cashAdjustmentAccount">
+    Where did the money come from / go to?
+</label>
 
-            <select id="cashAdjustmentType" required>
-                <option value="">Select Adjustment</option>
-                <option value="Cash Added">Cash Added</option>
-                <option value="Cash Removed">Cash Removed</option>
-            </select>
+<select id="cashAdjustmentAccount" required>
+    <option value="">Select Account</option>
+    <option value="GCash">GCash</option>
+    <option value="Maya">Maya</option>
+    <option value="MariBank">MariBank</option>
+    <option value="Ice">Ice Balance</option>
+    <option value="Printing">Printing Balance</option>
+    <option value="Other">Other / External</option>
+</select>
 
             <label for="cashAdjustmentDescription">
                 Description
