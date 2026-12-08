@@ -562,16 +562,24 @@
 
 </section>
 
-
-<!-- UNO TO GCASH TRANSFER -->
+<!-- UNO ↔ GCASH TRANSFER -->
 
 <section class="transaction-section">
 
-    <h2>💛 UNO to GCash Transfer</h2>
+    <h2>💛 UNO ↔ GCash Transfer</h2>
 
     <div class="card">
 
         <form id="unoTransferForm">
+
+            <label for="unoTransferDirection">
+                Transfer Direction
+            </label>
+
+            <select id="unoTransferDirection" required>
+                <option value="unoToGcash">UNO to GCash</option>
+                <option value="gcashToUno">GCash to UNO</option>
+            </select>
 
             <label for="unoTransferDescription">
                 Transfer Description
@@ -598,7 +606,7 @@
             >
 
             <button type="submit">
-                💸 Transfer to GCash
+                💸 Transfer Money
             </button>
 
         </form>
@@ -606,7 +614,6 @@
     </div>
 
 </section>
-
 
 <!-- TRANSACTION HISTORY -->
 
