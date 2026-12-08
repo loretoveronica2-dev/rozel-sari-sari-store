@@ -1090,6 +1090,11 @@ document.getElementById("gcashForm").addEventListener("submit", function(event) 
         gcashBalance += gcashAmount;
     }
 
+    else if (gcashType === "Load") {
+        gcashBalance -= gcashAmount;
+        physicalCash += gcashAmount;
+        totalSales += gcashAmount;
+    }
     // Add transaction fee to Physical Cash
     physicalCash += gcashFee;
     totalFees += gcashFee;
