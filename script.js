@@ -11,6 +11,7 @@ let physicalCash = 0;
 let gcashBalance = 0;
 let mayaBalance = 0;
 let maribankBalance = 0;
+let unoBalance = 0;
 // SEPARATE BUSINESS BALANCES
 
 let iceBalance = 0;
@@ -94,7 +95,7 @@ async function saveLedgerData() {
             gcashBalance: gcashBalance,
             mayaBalance: mayaBalance,
             maribankBalance: maribankBalance,
-
+unoBalance: unoBalance,
             iceBalance: iceBalance,
 printingBalance: printingBalance,
             totalSales: totalSales,
@@ -164,6 +165,7 @@ async function loadLedgerData() {
                     gcashBalance = data.gcashBalance ?? 0;
                     mayaBalance = data.mayaBalance ?? 0;
                     maribankBalance = data.maribankBalance ?? 0;
+                    unoBalance = data.unoBalance || 0;
 iceBalance = data.iceBalance ?? 0;
 printingBalance = data.printingBalance ?? 0;
                     totalSales = data.totalSales ?? 0;
@@ -236,6 +238,8 @@ function updateDashboard() {
 
     document.getElementById("maribankBalance").textContent =
         formatPeso(maribankBalance);
+    document.getElementById("unoBalance").textContent =
+    formatPeso(unoBalance);
 document.getElementById("iceBalance").textContent = formatPeso(iceBalance);
 document.getElementById("printingBalance").textContent = formatPeso(printingBalance);
     document.getElementById("totalSales").textContent =
@@ -251,6 +255,8 @@ document.getElementById("printingBalance").textContent = formatPeso(printingBala
         totalTransactions;
 }
 // ======================================
+
+// ======================================
 // UNDO TRANSACTION EFFECT
 // ======================================
 
@@ -260,8 +266,14 @@ function reverseTransactionEffect(transaction) {
     let fee = Number(transaction.fee) || 0;
     let type = transaction.type;
 
+    // UNO TO GCASH TRANSFER
+    if (type === "UNO - GCash Transfer") {
+        unoBalance += amount;
+        gcashBalance -= amount;
+    }
+
     // ITEM SOLD
-    if (type === "Item Sold") {
+    else if (type === "Item Sold") {
         physicalCash -= amount;
         totalSales -= amount;
     }
@@ -271,7 +283,7 @@ function reverseTransactionEffect(transaction) {
         physicalCash += amount;
         totalExpenses -= amount;
     }
-  
+
     // GCASH
     else if (type.startsWith("GCash - ")) {
         let action = type.replace("GCash - ", "");
@@ -296,7 +308,6 @@ function reverseTransactionEffect(transaction) {
         physicalCash -= fee;
         totalFees -= fee;
     }
-
 
     // MAYA
     else if (type.startsWith("Maya - ")) {
@@ -338,7 +349,7 @@ function reverseTransactionEffect(transaction) {
         totalFees -= fee;
     }
 
-    // CASH ADJUSTMENT
+    // OLD CASH ADJUSTMENT RECORDS
     else if (type === "Cash Added") {
 
         physicalCash -= amount;
@@ -354,7 +365,6 @@ function reverseTransactionEffect(transaction) {
         } else if (transaction.account === "Printing") {
             printingBalance += amount;
         }
-
     }
 
     else if (type === "Cash Removed") {
@@ -372,11 +382,11 @@ function reverseTransactionEffect(transaction) {
         } else if (transaction.account === "Printing") {
             printingBalance -= amount;
         }
-
     }
 
     totalTransactions--;
 }
+
 // ======================================
 // APPLY TRANSACTION EFFECT
 // ======================================
@@ -454,13 +464,10 @@ function applyTransactionEffect(transaction) {
         totalFees += fee;
     }
 
-    else if (type === "Cash Added") {
-        physicalCash += amount;
-    }
-
-    else if (type === "Cash Removed") {
-        physicalCash -= amount;
-    }
+  else if (type === "UNO - GCash Transfer") {
+    unoBalance -= amount;
+    gcashBalance += amount;
+}
 
     else if (type === "Ice Sold") {
         iceBalance += amount;
@@ -736,7 +743,10 @@ else if (type === "Cash Removed") {
 else if (type === "GCash - Load") {
     hasEnoughBalance = gcashBalance >= newAmount;
 }
-
+// CHECK UNO TO GCASH TRANSFER
+else if (type === "UNO - GCash Transfer") {
+    hasEnoughBalance = unoBalance >= newAmount;
+}
 // CHECK CASH ADDED SOURCE ACCOUNT
 else if (type === "Cash Added") {
 
@@ -907,6 +917,8 @@ function updateBalanceForm() {
     document.getElementById("newGcashBalance").value = gcashBalance.toFixed(2);
     document.getElementById("newMayaBalance").value = mayaBalance.toFixed(2);
     document.getElementById("newMaribankBalance").value = maribankBalance.toFixed(2);
+    document.getElementById("newUnoBalance").value =
+    unoBalance.toFixed(2);
     document.getElementById("newIceBalance").value = iceBalance.toFixed(2);
 document.getElementById("newPrintingBalance").value = printingBalance.toFixed(2);
 }
@@ -919,6 +931,7 @@ document.getElementById("balanceForm").addEventListener("submit", async function
     gcashBalance = parseFloat(document.getElementById("newGcashBalance").value);
     mayaBalance = parseFloat(document.getElementById("newMayaBalance").value);
     maribankBalance = parseFloat(document.getElementById("newMaribankBalance").value);
+    unoBalance = parseFloat(document.getElementById("newUnoBalance").value);
 iceBalance = parseFloat(document.getElementById("newIceBalance").value);
 printingBalance = parseFloat(document.getElementById("newPrintingBalance").value);
     await saveLedgerData();
@@ -1353,109 +1366,35 @@ saveLedgerData();
 
 });
 
-/* 12. CASH ADJUSTMENT */
+/* 12. UNO TO GCASH TRANSFER */
 
-document.getElementById("cashAdjustmentForm").addEventListener("submit", function(event) {
+document.getElementById("unoTransferForm").addEventListener("submit", async function(event) {
 
     event.preventDefault();
 
-    let adjustmentType = document.getElementById("cashAdjustmentType").value;
+    let description = document.getElementById("unoTransferDescription").value.trim();
+    let amount = parseFloat(document.getElementById("unoTransferAmount").value);
 
-    let adjustmentDescription = document.getElementById("cashAdjustmentDescription").value.trim();
-
-    let adjustmentAmount = parseFloat(document.getElementById("cashAdjustmentAmount").value);
-let cashAdjustmentAccount = document.getElementById("cashAdjustmentAccount").value;
-   // VALIDATE INPUTS
-if (
-    adjustmentType === "" ||
-    adjustmentDescription === "" ||
-    !Number.isFinite(adjustmentAmount) ||
-    adjustmentAmount <= 0
-) {
-    alert("Please enter valid cash adjustment details.");
-    return;
-}
-
-// CHECK ACCOUNT SELECTION
-if (cashAdjustmentAccount === "") {
-    alert("Please select an account!");
-    return;
-}
-
-// CHECK SOURCE BALANCE FOR CASH ADDED
-if (adjustmentType === "Cash Added") {
-
-    if (cashAdjustmentAccount === "GCash" && gcashBalance < adjustmentAmount) {
-        alert("Not enough GCash Balance!");
+    if (
+        description === "" ||
+        !Number.isFinite(amount) ||
+        amount <= 0
+    ) {
+        alert("Please enter a valid transfer description and amount.");
         return;
     }
 
-    if (cashAdjustmentAccount === "Maya" && mayaBalance < adjustmentAmount) {
-        alert("Not enough Maya Balance!");
+    if (unoBalance < amount) {
+        alert("Not enough UNO Balance for this transfer!");
         return;
     }
 
-    if (cashAdjustmentAccount === "MariBank" && maribankBalance < adjustmentAmount) {
-        alert("Not enough MariBank Balance!");
-        return;
-    }
+    // Transfer from UNO to GCash
+    unoBalance -= amount;
+    gcashBalance += amount;
 
-    if (cashAdjustmentAccount === "Ice" && iceBalance < adjustmentAmount) {
-        alert("Not enough Ice Balance!");
-        return;
-    }
-
-    if (cashAdjustmentAccount === "Printing" && printingBalance < adjustmentAmount) {
-        alert("Not enough Printing Balance!");
-        return;
-    }
-}
-
-// CHECK PHYSICAL CASH FOR CASH REMOVED
-if (adjustmentType === "Cash Removed" && physicalCash < adjustmentAmount) {
-    alert("Not enough Physical Cash!");
-    return;
-}
-    // Update Physical Cash
-   // CASH ADJUSTMENT TRANSFERS
-
-if (adjustmentType === "Cash Added") {
-
-    if (cashAdjustmentAccount === "GCash") {
-        gcashBalance -= adjustmentAmount;
-    } else if (cashAdjustmentAccount === "Maya") {
-        mayaBalance -= adjustmentAmount;
-    } else if (cashAdjustmentAccount === "MariBank") {
-        maribankBalance -= adjustmentAmount;
-    } else if (cashAdjustmentAccount === "Ice") {
-        iceBalance -= adjustmentAmount;
-    } else if (cashAdjustmentAccount === "Printing") {
-        printingBalance -= adjustmentAmount;
-    }
-
-    physicalCash += adjustmentAmount;
-
-} else if (adjustmentType === "Cash Removed") {
-
-    physicalCash -= adjustmentAmount;
-
-    if (cashAdjustmentAccount === "GCash") {
-        gcashBalance += adjustmentAmount;
-    } else if (cashAdjustmentAccount === "Maya") {
-        mayaBalance += adjustmentAmount;
-    } else if (cashAdjustmentAccount === "MariBank") {
-        maribankBalance += adjustmentAmount;
-    } else if (cashAdjustmentAccount === "Ice") {
-        iceBalance += adjustmentAmount;
-    } else if (cashAdjustmentAccount === "Printing") {
-        printingBalance += adjustmentAmount;
-    }
-}
-
-    // Count transaction
     totalTransactions++;
 
-    // Get date and time
     let currentDate = new Date();
 
     let dateTime = currentDate.toLocaleString("en-PH", {
@@ -1463,28 +1402,29 @@ if (adjustmentType === "Cash Added") {
         timeStyle: "short"
     });
 
- let newTransaction = {
-    date: dateTime,
-    dateKey: getDateKey(currentDate),
-    type: adjustmentType,
-    account: cashAdjustmentAccount,
-    description: adjustmentDescription,
-    amount: adjustmentAmount
-};
+    let newTransaction = {
+        date: dateTime,
+        dateKey: getDateKey(currentDate),
+        type: "UNO - GCash Transfer",
+        description: description,
+        amount: amount
+    };
 
     transactions.unshift(newTransaction);
-// Save to local database
-saveLedgerData();
-    // Update Dashboard and History
+
+    await saveLedgerData();
+
     updateDashboard();
+    updateBalanceForm();
     displayTransactions();
 
-    alert(adjustmentType + " recorded successfully!");
+    alert("UNO to GCash transfer completed successfully!");
 
-    // Clear form
-    document.getElementById("cashAdjustmentForm").reset();
+    document.getElementById("unoTransferForm").reset();
 
 });
+
+ 
 /* 13. ICE PRICE SETTINGS */
 
 document.getElementById("icePriceForm").addEventListener("submit", function(event) {
