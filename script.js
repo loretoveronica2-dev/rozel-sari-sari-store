@@ -271,9 +271,7 @@ function reverseTransactionEffect(transaction) {
         physicalCash += amount;
         totalExpenses -= amount;
     }
-  else if (type === "GCash - Load") {
-    hasEnoughBalance = gcashBalance >= newAmount;
-}
+  
     // GCASH
     else if (type.startsWith("GCash - ")) {
         let action = type.replace("GCash - ", "");
@@ -342,25 +340,39 @@ function reverseTransactionEffect(transaction) {
 
     // CASH ADJUSTMENT
     else if (type === "Cash Added") {
+
         physicalCash -= amount;
+
+        if (transaction.account === "GCash") {
+            gcashBalance += amount;
+        } else if (transaction.account === "Maya") {
+            mayaBalance += amount;
+        } else if (transaction.account === "MariBank") {
+            maribankBalance += amount;
+        } else if (transaction.account === "Ice") {
+            iceBalance += amount;
+        } else if (transaction.account === "Printing") {
+            printingBalance += amount;
+        }
+
     }
+
     else if (type === "Cash Removed") {
+
         physicalCash += amount;
-    }
 
-    // ICE SOLD
-    else if (type === "Ice Sold") {
-        iceBalance -= amount;
-        totalSales -= amount;
-    }
+        if (transaction.account === "GCash") {
+            gcashBalance -= amount;
+        } else if (transaction.account === "Maya") {
+            mayaBalance -= amount;
+        } else if (transaction.account === "MariBank") {
+            maribankBalance -= amount;
+        } else if (transaction.account === "Ice") {
+            iceBalance -= amount;
+        } else if (transaction.account === "Printing") {
+            printingBalance -= amount;
+        }
 
-    // PRINTING
-    else if (
-        type.toLowerCase().includes("print") ||
-        type.toLowerCase().includes("photocopy")
-    ) {
-        printingBalance -= amount;
-        totalSales -= amount;
     }
 
     totalTransactions--;
@@ -689,7 +701,26 @@ async function editTransaction(index) {
     ) {
         hasEnoughBalance = physicalCash >= newAmount;
     }
+// CHECK GCASH LOAD
+else if (type === "GCash - Load") {
+    hasEnoughBalance = gcashBalance >= newAmount;
+}
 
+// CHECK CASH ADDED SOURCE ACCOUNT
+else if (type === "Cash Added") {
+
+    if (oldTransaction.account === "GCash") {
+        hasEnoughBalance = gcashBalance >= newAmount;
+    } else if (oldTransaction.account === "Maya") {
+        hasEnoughBalance = mayaBalance >= newAmount;
+    } else if (oldTransaction.account === "MariBank") {
+        hasEnoughBalance = maribankBalance >= newAmount;
+    } else if (oldTransaction.account === "Ice") {
+        hasEnoughBalance = iceBalance >= newAmount;
+    } else if (oldTransaction.account === "Printing") {
+        hasEnoughBalance = printingBalance >= newAmount;
+    }
+}
     if (!hasEnoughBalance) {
 
         // Restore the original transaction
@@ -1082,7 +1113,11 @@ document.getElementById("gcashForm").addEventListener("submit", function(event) 
         alert("Not enough Physical Cash for this Cash Out!");
         return;
     }
-
+// Check GCash balance before selling Load
+if (gcashType === "Load" && gcashBalance < gcashAmount) {
+    alert("Not enough GCash Balance to sell this load!");
+    return;
+}
     // Calculate balances
     if (gcashType === "Cash In") {
         physicalCash += gcashAmount;
@@ -1334,32 +1369,93 @@ document.getElementById("cashAdjustmentForm").addEventListener("submit", functio
     let adjustmentDescription = document.getElementById("cashAdjustmentDescription").value.trim();
 
     let adjustmentAmount = parseFloat(document.getElementById("cashAdjustmentAmount").value);
+let cashAdjustmentAccount = document.getElementById("cashAdjustmentAccount").value;
+   // VALIDATE INPUTS
+if (
+    adjustmentType === "" ||
+    adjustmentDescription === "" ||
+    !Number.isFinite(adjustmentAmount) ||
+    adjustmentAmount <= 0
+) {
+    alert("Please enter valid cash adjustment details.");
+    return;
+}
 
-    // Validate inputs
-    if (
-        adjustmentType === "" ||
-        adjustmentDescription === "" ||
-        !Number.isFinite(adjustmentAmount) ||
-        adjustmentAmount <= 0
-    ) {
-        alert("Please enter valid cash adjustment details.");
+// CHECK ACCOUNT SELECTION
+if (cashAdjustmentAccount === "") {
+    alert("Please select an account!");
+    return;
+}
+
+// CHECK SOURCE BALANCE FOR CASH ADDED
+if (adjustmentType === "Cash Added") {
+
+    if (cashAdjustmentAccount === "GCash" && gcashBalance < adjustmentAmount) {
+        alert("Not enough GCash Balance!");
         return;
     }
 
-    // Check available cash before removing
-    if (adjustmentType === "Cash Removed" && adjustmentAmount > physicalCash) {
-        alert("Not enough Physical Cash to remove this amount!");
+    if (cashAdjustmentAccount === "Maya" && mayaBalance < adjustmentAmount) {
+        alert("Not enough Maya Balance!");
         return;
     }
 
+    if (cashAdjustmentAccount === "MariBank" && maribankBalance < adjustmentAmount) {
+        alert("Not enough MariBank Balance!");
+        return;
+    }
+
+    if (cashAdjustmentAccount === "Ice" && iceBalance < adjustmentAmount) {
+        alert("Not enough Ice Balance!");
+        return;
+    }
+
+    if (cashAdjustmentAccount === "Printing" && printingBalance < adjustmentAmount) {
+        alert("Not enough Printing Balance!");
+        return;
+    }
+}
+
+// CHECK PHYSICAL CASH FOR CASH REMOVED
+if (adjustmentType === "Cash Removed" && physicalCash < adjustmentAmount) {
+    alert("Not enough Physical Cash!");
+    return;
+}
     // Update Physical Cash
-    if (adjustmentType === "Cash Added") {
-        physicalCash += adjustmentAmount;
+   // CASH ADJUSTMENT TRANSFERS
+
+if (adjustmentType === "Cash Added") {
+
+    if (cashAdjustmentAccount === "GCash") {
+        gcashBalance -= adjustmentAmount;
+    } else if (cashAdjustmentAccount === "Maya") {
+        mayaBalance -= adjustmentAmount;
+    } else if (cashAdjustmentAccount === "MariBank") {
+        maribankBalance -= adjustmentAmount;
+    } else if (cashAdjustmentAccount === "Ice") {
+        iceBalance -= adjustmentAmount;
+    } else if (cashAdjustmentAccount === "Printing") {
+        printingBalance -= adjustmentAmount;
     }
 
-    else if (adjustmentType === "Cash Removed") {
-        physicalCash -= adjustmentAmount;
+    physicalCash += adjustmentAmount;
+
+} else if (adjustmentType === "Cash Removed") {
+
+    physicalCash -= adjustmentAmount;
+
+    if (cashAdjustmentAccount === "GCash") {
+        gcashBalance += adjustmentAmount;
+    } else if (cashAdjustmentAccount === "Maya") {
+        mayaBalance += adjustmentAmount;
+    } else if (cashAdjustmentAccount === "MariBank") {
+        maribankBalance += adjustmentAmount;
+    } else if (cashAdjustmentAccount === "Ice") {
+        iceBalance += adjustmentAmount;
+    } else if (cashAdjustmentAccount === "Printing") {
+        printingBalance += adjustmentAmount;
     }
+}
 
     // Count transaction
     totalTransactions++;
@@ -1372,13 +1468,14 @@ document.getElementById("cashAdjustmentForm").addEventListener("submit", functio
         timeStyle: "short"
     });
 
-    // Create transaction record
-    let newTransaction = {
-        date: dateTime, dateKey: getDateKey(currentDate),
-        type: adjustmentType,
-        description: adjustmentDescription,
-        amount: adjustmentAmount
-    };
+ let newTransaction = {
+    date: dateTime,
+    dateKey: getDateKey(currentDate),
+    type: adjustmentType,
+    account: cashAdjustmentAccount,
+    description: adjustmentDescription,
+    amount: adjustmentAmount
+};
 
     transactions.unshift(newTransaction);
 // Save to local database
