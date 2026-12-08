@@ -81,7 +81,8 @@
 
     <label for="newMaribankBalance">💙 MariBank Balance (₱)</label>
     <input type="number" id="newMaribankBalance" min="0" step="0.01" required>
-
+<label for="newUnoBalance">💛 UNO Balance (₱)</label>
+<input type="number" id="newUnoBalance" min="0" step="0.01" required>
     <label for="newIceBalance">🧊 Ice Balance (₱)</label>
     <input type="number" id="newIceBalance" min="0" step="0.01" required>
 
@@ -553,56 +554,35 @@
 
 </section>
 
-<!-- CASH ADJUSTMENT -->
+
+<!-- UNO TO GCASH TRANSFER -->
 
 <section class="transaction-section">
 
-    <h2>💵 Cash Adjustment</h2>
+    <h2>💛 UNO to GCash Transfer</h2>
 
     <div class="card">
 
-        <form id="cashAdjustmentForm">
-<label for="cashAdjustmentType">
-    Adjustment Type
-</label>
+        <form id="unoTransferForm">
 
-<select id="cashAdjustmentType" required>
-    <option value="">Select Adjustment</option>
-    <option value="Cash Added">Cash Added</option>
-    <option value="Cash Removed">Cash Removed</option>
-</select>
-<label for="cashAdjustmentAccount">
-    Where did the money come from / go to?
-</label>
-
-<select id="cashAdjustmentAccount" required>
-    <option value="">Select Account</option>
-    <option value="GCash">GCash</option>
-    <option value="Maya">Maya</option>
-    <option value="MariBank">MariBank</option>
-    <option value="Ice">Ice Balance</option>
-    <option value="Printing">Printing Balance</option>
-    <option value="Other">Other / External</option>
-</select>
-
-            <label for="cashAdjustmentDescription">
-                Description
+            <label for="unoTransferDescription">
+                Transfer Description
             </label>
 
             <input
                 type="text"
-                id="cashAdjustmentDescription"
-                placeholder="Example: Additional Starting Cash"
+                id="unoTransferDescription"
+                placeholder="Example: Transfer from UNO to GCash"
                 required
             >
 
-            <label for="cashAdjustmentAmount">
-                Amount (₱)
+            <label for="unoTransferAmount">
+                Transfer Amount (₱)
             </label>
 
             <input
                 type="number"
-                id="cashAdjustmentAmount"
+                id="unoTransferAmount"
                 placeholder="Example: 500"
                 min="0.01"
                 step="0.01"
@@ -610,7 +590,7 @@
             >
 
             <button type="submit">
-                + Record Cash Adjustment
+                💸 Transfer to GCash
             </button>
 
         </form>
