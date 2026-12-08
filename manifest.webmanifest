@@ -1,1 +1,21 @@
 
+{
+  "name": "Rozel Sari-Sari Store Digital Ledger",
+  "short_name": "Rozel Store",
+  "description": "Digital ledger for Rozel Sari-Sari Store",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fff0f5",
+  "theme_color": "#f28bb5",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
+
