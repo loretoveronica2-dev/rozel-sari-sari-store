@@ -271,7 +271,9 @@ function reverseTransactionEffect(transaction) {
         physicalCash += amount;
         totalExpenses -= amount;
     }
-
+  else if (type === "GCash - Load") {
+    hasEnoughBalance = gcashBalance >= newAmount;
+}
     // GCASH
     else if (type.startsWith("GCash - ")) {
         let action = type.replace("GCash - ", "");
@@ -287,10 +289,16 @@ function reverseTransactionEffect(transaction) {
         else if (action === "Payment") {
             gcashBalance -= amount;
         }
+        else if (action === "Load") {
+            physicalCash -= amount;
+            gcashBalance += amount;
+            totalSales -= amount;
+        }
 
         physicalCash -= fee;
         totalFees -= fee;
     }
+
 
     // MAYA
     else if (type.startsWith("Maya - ")) {
@@ -782,14 +790,14 @@ function updateHistorySummary(filteredTransactions) {
         let amount = Number(transaction.amount) || 0;
 
         // SALES
-        if (
-            type.includes("item sold") ||
-            type.includes("ice") ||
-            type.includes("printing") ||
-            type.includes("photocopy") ||
-            type.includes("print")
-        ) {
-
+       if (
+    type.includes("item sold") ||
+    type.includes("ice") ||
+    type.includes("printing") ||
+    type.includes("photocopy") ||
+    type.includes("print") ||
+    type.includes("gcash - load")
+) {
             sales += amount;
 
         }
