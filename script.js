@@ -678,10 +678,41 @@ async function editTransaction(index) {
     let type = oldTransaction.type;
     let hasEnoughBalance = true;
 
-    if (type === "Expense" || type === "Cash Removed") {
-        hasEnoughBalance = physicalCash >= newAmount;
-    }
+  if (type === "Expense" || type === "Cash Removed") {
+    hasEnoughBalance = physicalCash >= newAmount;
+}
 
+// CHECK CASH ADDED SOURCE ACCOUNT
+else if (type === "Cash Added") {
+
+    if (oldTransaction.account === "GCash") {
+        hasEnoughBalance = gcashBalance >= newAmount;
+    } else if (oldTransaction.account === "Maya") {
+        hasEnoughBalance = mayaBalance >= newAmount;
+    } else if (oldTransaction.account === "MariBank") {
+        hasEnoughBalance = maribankBalance >= newAmount;
+    } else if (oldTransaction.account === "Ice") {
+        hasEnoughBalance = iceBalance >= newAmount;
+    } else if (oldTransaction.account === "Printing") {
+        hasEnoughBalance = printingBalance >= newAmount;
+    }
+}
+
+// CHECK CASH REMOVED DESTINATION ACCOUNT
+else if (type === "Cash Removed") {
+
+    if (oldTransaction.account === "GCash") {
+        hasEnoughBalance = true;
+    } else if (oldTransaction.account === "Maya") {
+        hasEnoughBalance = true;
+    } else if (oldTransaction.account === "MariBank") {
+        hasEnoughBalance = true;
+    } else if (oldTransaction.account === "Ice") {
+        hasEnoughBalance = true;
+    } else if (oldTransaction.account === "Printing") {
+        hasEnoughBalance = true;
+    }
+}
     else if (type.startsWith("GCash - Cash In")) {
         hasEnoughBalance = gcashBalance >= newAmount;
     }
@@ -755,21 +786,7 @@ else if (type === "Cash Added") {
 }
 
 
-// CONNECT DELETE BUTTON
 
-document.getElementById("transactionList").addEventListener("click", function(event) {
-
-    let deleteButton = event.target.closest(".delete-transaction");
-
-    if (deleteButton) {
-
-        let index = Number(deleteButton.dataset.index);
-
-        deleteTransaction(index);
-
-    }
-
-});
 
 // CONNECT EDIT AND DELETE BUTTONS
 
@@ -864,24 +881,6 @@ function updateHistorySummary(filteredTransactions) {
 
 }
 
-
-// ======================================
-// DAILY HISTORY FILTER
-// ======================================
-
-document.getElementById("historyDate").addEventListener("change", function() {
-
-    displayTransactions();
-
-});
-
-document.getElementById("clearHistoryFilter").addEventListener("click", function() {
-
-    document.getElementById("historyDate").value = "";
-
-    displayTransactions();
-
-});
 
 
 // DAILY HISTORY FILTER
@@ -1138,11 +1137,7 @@ if (gcashType === "Load" && gcashBalance < gcashAmount) {
         physicalCash += gcashAmount;
         totalSales += gcashAmount;
     }
-    // Check GCash balance for Load
-if (gcashType === "Load" && gcashBalance < gcashAmount) {
-    alert("Not enough GCash Balance to sell this load!");
-    return;
-}
+
     // Add transaction fee to Physical Cash
     physicalCash += gcashFee;
     totalFees += gcashFee;
