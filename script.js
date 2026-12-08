@@ -1095,6 +1095,11 @@ document.getElementById("gcashForm").addEventListener("submit", function(event) 
         physicalCash += gcashAmount;
         totalSales += gcashAmount;
     }
+    // Check GCash balance for Load
+if (gcashType === "Load" && gcashBalance < gcashAmount) {
+    alert("Not enough GCash Balance to sell this load!");
+    return;
+}
     // Add transaction fee to Physical Cash
     physicalCash += gcashFee;
     totalFees += gcashFee;
