@@ -1589,3 +1589,19 @@ async function initializeLedger() {
 }
 
 initializeLedger();
+
+// ======================================
+// ROZEL STORE - SERVICE WORKER
+// ======================================
+
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+        navigator.serviceWorker.register("./service-worker.js")
+            .then(function (registration) {
+                console.log("Rozel Store app is ready!", registration.scope);
+            })
+            .catch(function (error) {
+                console.error("Service Worker registration failed:", error);
+            });
+    });
+}
